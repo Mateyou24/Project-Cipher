@@ -7,16 +7,67 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Partikel Emas & Cahaya Quantum Melayang -->
   <div class="ambient-particles" aria-hidden="true">
     <span>✦</span><span>🪙</span><span>✦</span><span>🐾</span><span>✦</span><span>🪙</span>
+  </div>
+
+  <!-- MODAL 1: Kirim Undangan via Email -->
+  <div class="modal-overlay hidden" id="invite-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✉️ Undang Pewaris Baru via Email</h3>
+        <button type="button" id="btn-close-invite">✕</button>
+      </div>
+      <p class="modal-desc">
+        Sistem akan menyegel <strong>Coreflame Key</strong> dan saluran aktif ke dalam tautan undangan terenkripsi untuk dikirim via email.
+      </p>
+      <form id="invite-form">
+        <div class="config-group">
+          <label for="invite-email-input">Alamat Email Penerima</label>
+          <input type="email" id="invite-email-input" placeholder="teman.kampus@gmail.com" required />
+        </div>
+        <button type="submit" class="send-btn full-btn">🪙 Buat Segel & Buka Email</button>
+      </form>
+
+      <div class="invite-result hidden" id="invite-result-box">
+        <label>Tautan Undangan Terenkripsi (Buka di Tab Baru untuk Demo ACC):</label>
+        <div class="copy-row">
+          <input type="text" id="generated-invite-link" readonly />
+          <button type="button" id="btn-copy-link" class="btn-gold">Salin</button>
+        </div>
+        <small class="status-online">✦ Menunggu penerima mengklik tautan & menekan ACC...</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Konfirmasi ACC Undangan (Muncul di Layar Penerima) -->
+  <div class="modal-overlay hidden" id="accept-modal">
+    <div class="modal-card">
+      <div class="coin-3d flipping" style="margin: 0 auto 12px;">
+        <div class="coin-face coin-front">🪙</div>
+        <div class="coin-face coin-back">🐾</div>
+      </div>
+      <h3 style="text-align:center; color: var(--gold-chrysos); margin-bottom: 6px;">
+        Undangan Rahasia dari Okhema!
+      </h3>
+      <p class="modal-desc" style="text-align:center;" id="accept-invite-info">
+        Anda diundang masuk ke saluran terenkripsi.
+      </p>
+      <div class="config-group" style="margin-bottom: 14px;">
+        <label for="accept-alias-input">Pilih Nama Samaran Anda di Ruang Chat</label>
+        <input type="text" id="accept-alias-input" placeholder="Misal: Heir_Aglaea" />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="btn-decline-invite" class="btn-secondary" style="flex:1;">Tolak</button>
+        <button type="button" id="btn-accept-invite" class="send-btn" style="flex:2;">✅ ACC & Gabung Chat</button>
+      </div>
+    </div>
   </div>
 
   <div class="app-container">
     <!-- Sidebar Server (Kiri) -->
     <nav class="server-sidebar">
-      <div class="server-icon active cat-ears-badge" title="Okhema Vault — Chrysos Heir of Trickery">
-        <!-- Emblem Wajah Kucing Cipher -->
+      <div class="server-icon active" title="Okhema Vault — Chrysos Heir of Trickery">
         <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
           <path d="M14 26L10 8L26 18C30 17 34 17 38 18L54 8L50 26C54 32 54 42 48 48C42 54 22 54 16 48C10 42 10 32 14 26Z" fill="#161d2c" stroke="#38bdf8" stroke-width="3"/>
           <ellipse cx="24" cy="34" rx="4" ry="5" fill="#38bdf8" class="cipher-eye-blink"/>
@@ -27,12 +78,14 @@
 
       <div class="server-divider"></div>
 
-      <!-- Tombol Coin of Whimsy (Koin Zagreus) -->
+      <button class="server-icon invite-nav-btn" id="btn-open-invite" title="Invite Teman via Email">
+        ✉️
+      </button>
+
       <button class="server-icon coin-btn" id="btn-gen-key" title="Coin of Whimsy: Lempar Koin Kunci Acak">
         🪙
       </button>
 
-      <!-- Tombol Protokol -->
       <button class="server-icon" id="btn-info" title="Protokol Coreflame of Trickery">
         📜
       </button>
@@ -51,8 +104,7 @@
       <!-- Kartu Interaktif Cipher & Koin Zagreus 3D -->
       <div class="cipher-showcase">
         <div class="cipher-portrait" title="Cifera — Phantom Thief of Okhema">
-          <!-- Ilustrasi Vektor Karakter Cipher -->
-          <svg viewBox="0 0 120 120" width="68" height="68">
+          <svg viewBox="0 0 120 120" width="62" height="62">
             <defs>
               <linearGradient id="hoodGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#1e293b"/>
@@ -63,23 +115,16 @@
                 <stop offset="100%" stop-color="#d97706"/>
               </linearGradient>
             </defs>
-            <!-- Kerudung & Telinga Kucing -->
             <path d="M26 48 L18 14 L46 32 Q60 28 74 32 L102 14 L94 48 C104 64 100 92 84 104 L36 104 C20 92 16 64 26 48 Z" fill="url(#hoodGrad)" stroke="#38bdf8" stroke-width="2.5"/>
-            <!-- Bagian Dalam Telinga -->
             <path d="M27 40 L23 22 L40 33 Z" fill="#38bdf8" opacity="0.35"/>
             <path d="M93 40 L97 22 L80 33 Z" fill="#38bdf8" opacity="0.35"/>
-            <!-- Wajah -->
             <path d="M36 54 C36 42 84 42 84 54 C84 76 74 88 60 90 C46 88 36 76 36 54 Z" fill="#f8fafc"/>
-            <!-- Poni Rambut Perak-Biru -->
             <path d="M34 54 Q45 38 60 52 Q75 38 86 54 Q76 44 60 47 Q44 44 34 54 Z" fill="#94a3b8"/>
-            <!-- Mata Kucing Cyan Menyala -->
             <ellipse cx="47" cy="63" rx="5.5" ry="6.5" fill="#0284c7" class="cipher-eye-blink"/>
             <ellipse cx="73" cy="63" rx="5.5" ry="6.5" fill="#0284c7" class="cipher-eye-blink"/>
             <circle cx="45.5" cy="61" r="2" fill="#e0f2fe"/>
             <circle cx="71.5" cy="61" r="2" fill="#e0f2fe"/>
-            <!-- Senyum Jahil Khas Cipher -->
             <path d="M53 76 Q60 82 67 76" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <!-- Syal & Bros Koin Emas -->
             <path d="M32 92 Q60 104 88 92 L94 112 L26 112 Z" fill="#1e3a8a" stroke="#f5c451" stroke-width="1.5"/>
             <circle cx="60" cy="96" r="8" fill="url(#goldGrad)" stroke="#fef08a" stroke-width="1.5"/>
             <text x="60" y="100" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">Z</text>
@@ -110,6 +155,15 @@
         <button class="channel-item" data-channel="whispers" data-desc="Ruang bisikan anonim — identitas pengirim dilebur oleh Veil of Zagreus.">
           <span class="hash">#</span> shadow-whispers
         </button>
+
+        <!-- Daftar Status Undangan Email -->
+        <div class="channel-category" style="margin-top: 14px; display:flex; justify-content:space-between; align-items:center;">
+          <span>✉️ STATUS UNDANGAN</span>
+          <button type="button" id="btn-invite-inline" class="mini-invite-btn">+ Invite</button>
+        </div>
+        <div class="invite-status-list" id="invite-status-list">
+          <small style="color: var(--text-muted); font-size: 11px; padding-left: 6px;">Belum ada undangan dikirim.</small>
+        </div>
       </div>
 
       <!-- Panel Konfigurasi Identitas & Kunci Inti Api -->
@@ -135,7 +189,6 @@
         </div>
       </div>
 
-      <!-- Panel Status Pengguna dengan Ornamen Telinga Kucing -->
       <div class="user-panel">
         <div class="avatar cat-avatar" id="user-avatar">C</div>
         <div class="user-details">
@@ -147,7 +200,6 @@
 
     <!-- Area Chat Utama -->
     <main class="chat-area">
-      <!-- Watermark Latar Belakang Karakter Cipher -->
       <div class="chat-watermark" aria-hidden="true">
         <svg viewBox="0 0 200 200" width="260" height="260">
           <path d="M40 80 L25 20 L75 55 Q100 45 125 55 L175 20 L160 80 C180 110 170 160 100 180 C30 160 20 110 40 80 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
@@ -162,12 +214,15 @@
           <h3 id="current-channel-title"># okhema-alley</h3>
           <span class="channel-desc" id="channel-desc">Saluran obrolan terenkripsi penuh untuk para Pewaris Chrysos.</span>
         </div>
-        <button id="btn-clear" class="btn-secondary">🐾 Hapus Jejak</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-header-invite" class="btn-gold">✉️ Invite via Email</button>
+          <button id="btn-clear" class="btn-secondary">🐾 Hapus Jejak</button>
+        </div>
       </header>
 
       <div class="messages-container" id="messages-container"></div>
 
-      <!-- Laci Stiker Cipher HSR (Pop-up di atas Input) -->
+      <!-- Laci Stiker Cipher HSR -->
       <div class="sticker-drawer hidden" id="sticker-drawer">
         <div class="sticker-drawer-header">
           <span>🐾 Stiker Cifera (Terenkripsi AES-256-GCM)</span>
@@ -176,7 +231,7 @@
         <div class="sticker-grid" id="sticker-grid"></div>
       </div>
 
-      <!-- Preview File Sebelum Disegel -->
+      <!-- Preview File -->
       <div class="file-preview hidden" id="file-preview">
         <span id="file-preview-name">🪙 artefak.pdf</span>
         <button type="button" id="btn-remove-file">✕</button>
@@ -186,11 +241,7 @@
       <form class="chat-input-area" id="chat-form">
         <label for="file-input" class="attach-btn" title="Sisipkan Artefak / File Terenkripsi">📎</label>
         <input type="file" id="file-input" hidden />
-
-        <button type="button" class="sticker-btn" id="btn-sticker-toggle" title="Kirim Stiker Cipher HSR">
-          😺
-        </button>
-
+        <button type="button" class="sticker-btn" id="btn-sticker-toggle" title="Kirim Stiker Cipher HSR">😺</button>
         <input
           type="text"
           id="message-input"
