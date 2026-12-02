@@ -1,8 +1,10 @@
 const STORAGE_KEY = "cifera_vault_packets";
+const INVITE_KEY = "cifera_vault_invites";
 const syncChannel = new BroadcastChannel("cifera_amphoreus_bus");
 
 let currentChannel = "okhema";
 let selectedFile = null;
+let pendingInvitePayload = null;
 
 // Koleksi 6 Stiker Karakter Cipher (Cifera) Honkai: Star Rail
 const CIPHER_STICKERS = [
@@ -87,7 +89,6 @@ const CIPHER_STICKERS = [
   }
 ];
 
-// Kutipan Acak Koin Zagreus
 const ZAGREUS_QUOTES = [
   '"Kepala atau ekor? Semuanya milikku~"',
   '"Kecepatan adalah segalanya di Okhema!"',
@@ -114,6 +115,17 @@ const stickerGrid = document.getElementById("sticker-grid");
 const zagreusCoin = document.getElementById("zagreus-coin");
 const coinQuote = document.getElementById("coin-quote");
 
+// Elemen Modal Invite & ACC
+const inviteModal = document.getElementById("invite-modal");
+const inviteForm = document.getElementById("invite-form");
+const inviteEmailInput = document.getElementById("invite-email-input");
+const inviteResultBox = document.getElementById("invite-result-box");
+const generatedInviteLink = document.getElementById("generated-invite-link");
+const inviteStatusList = document.getElementById("invite-status-list");
+const acceptModal = document.getElementById("accept-modal");
+const acceptInviteInfo = document.getElementById("accept-invite-info");
+const acceptAliasInput = document.getElementById("accept-alias-input");
+
 // Inisialisasi Nama Samaran
 const aliases = ["Cifera", "Heir_Zagreus", "Okhema_Cat", "Shadow_Coin"];
 usernameInput.value = aliases[Math.floor(Math.random() * aliases.length)] + "_" + Math.floor(10 + Math.random() * 89);
@@ -128,31 +140,193 @@ function updateProfileUI() {
 usernameInput.addEventListener("input", updateProfileUI);
 secretKeyInput.addEventListener("input", renderAllMessages);
 
-// Interaksi Lempar Koin Zagreus 3D di Sidebar
 zagreusCoin.addEventListener("click", () => {
   zagreusCoin.classList.remove("flipping");
-  void zagreusCoin.offsetWidth; // trigger reflow animasi
+  void zagreusCoin.offsetWidth;
   zagreusCoin.classList.add("flipping");
-  const randomQuote = ZAGREUS_QUOTES[Math.floor(Math.random() * ZAGREUS_QUOTES.length)];
-  coinQuote.textContent = randomQuote;
+  coinQuote.textContent = ZAGREUS_QUOTES[Math.floor(Math.random() * ZAGREUS_QUOTES.length)];
 });
 
-// Toggle Intip Kunci Inti Api
 document.getElementById("btn-toggle-key").addEventListener("click", () => {
   secretKeyInput.type = secretKeyInput.type === "password" ? "text" : "password";
 });
 
-// Coin of Whimsy (Sidebar Kiri): Generate Kunci Acak
 document.getElementById("btn-gen-key").addEventListener("click", () => {
   zagreusCoin.click();
   const newKey = CiferaCrypto.generateWhimsyKey();
   secretKeyInput.value = newKey;
   secretKeyInput.type = "text";
   renderAllMessages();
-  alert(`🪙 Coin of Whimsy dilempar!\nKunci Inti Api baru dibuat:\n\n${newKey}\n\nBagikan kunci ini ke tab/temanmu untuk membuka pesan.`);
+  alert(`🪙 Coin of Whimsy dilempar!\nKunci Inti Api baru dibuat:\n\n${newKey}\n\nGunakan tombol 'Invite via Email' agar temanmu otomatis menerima kunci ini.`);
 });
 
-// Render Laci Stiker Cipher
+// =========================================================================
+// FITUR INVITE VIA EMAIL & KONFIRMASI ACC (STATELESS CRYPTOGRAPHIC TOKEN)
+// =========================================================================
+function openInviteModal() {
+  inviteResultBox.classList.add("hidden");
+  inviteEmailInput.value = "";
+  inviteModal.classList.remove("hidden");
+}
+
+document.getElementById("btn-open-invite").addEventListener("click", openInviteModal);
+document.getElementById("btn-invite-inline").addEventListener("click", openInviteModal);
+document.getElementById("btn-header-invite").addEventListener("click", openInviteModal);
+document.getElementById("btn-close-invite").addEventListener("click", () => {
+  inviteModal.classList.add("hidden");
+});
+
+inviteForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const recipientEmail = inviteEmailInput.value.trim();
+  const inviterName = usernameInput.value.trim() || "Cifera";
+  const currentKey = secretKeyInput.value;
+
+  if (!recipientEmail || !currentKey) return;
+
+  const inviteId = crypto.randomUUID().slice(0, 8);
+
+  // Paket undangan memuat Kunci Inti Api & Saluran, dikodekan ke dalam URL
+  const invitePayload = {
+    id: inviteId,
+    inviter: inviterName,
+    email: recipientEmail,
+    key: currentKey,
+    channel: currentChannel
+  };
+  const encodedToken = btoa(encodeURIComponent(JSON.stringify(invitePayload)));
+  const baseUrl = window.location.origin + window.location.pathname;
+  const fullInviteUrl = `${baseUrl}?invite=${encodedToken}`;
+
+  // Simpan status undangan ke localStorage (Status: Pending)
+  const localInvites = getStoredInvites();
+  localInvites.push({
+    id: inviteId,
+    email: recipientEmail,
+    inviter: inviterName,
+    status: "pending",
+    acceptedBy: "",
+    createdAt: Date.now()
+  });
+  localStorage.setItem(INVITE_KEY, JSON.stringify(localInvites));
+  syncChannel.postMessage({ type: "INVITE_UPDATE" });
+  renderInviteList();
+
+  // Tampilkan link di modal & buka draf email (mailto)
+  generatedInviteLink.value = fullInviteUrl;
+  inviteResultBox.classList.remove("hidden");
+
+  const subject = encodeURIComponent(`[CIFERA // VAULT] Undangan Ruang Chat Terenkripsi dari ${inviterName}`);
+  const body = encodeURIComponent(
+    `Halo,\n\n` +
+    `${inviterName} mengundangmu bergabung ke saluran rahasia #${currentChannel} di CIFERA // VAULT.\n\n` +
+    `Klik tautan di bawah ini lalu tekan tombol "ACC & Gabung Chat" untuk membuka enkripsi secara otomatis:\n` +
+    `${fullInviteUrl}\n\n` +
+    `— Dikirim via Protokol Trickery E2EE`
+  );
+  window.open(`mailto:${recipientEmail}?subject=${subject}&body=${body}`, "_blank");
+});
+
+document.getElementById("btn-copy-link").addEventListener("click", () => {
+  generatedInviteLink.select();
+  navigator.clipboard.writeText(generatedInviteLink.value);
+  document.getElementById("btn-copy-link").textContent = "Tersalin!";
+  setTimeout(() => (document.getElementById("btn-copy-link").textContent = "Salin"), 2000);
+});
+
+function checkIncomingInvite() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("invite");
+  if (!token) return;
+
+  try {
+    pendingInvitePayload = JSON.parse(decodeURIComponent(atob(token)));
+    acceptInviteInfo.innerHTML = `<strong>${escapeHTML(pendingInvitePayload.inviter)}</strong> mengundang email <strong>${escapeHTML(pendingInvitePayload.email)}</strong> ke saluran <strong>#${escapeHTML(pendingInvitePayload.channel)}</strong>.`;
+    acceptAliasInput.value = pendingInvitePayload.email.split("@")[0];
+    acceptModal.classList.remove("hidden");
+  } catch (err) {
+    console.error("Token undangan tidak valid:", err);
+  }
+}
+
+document.getElementById("btn-accept-invite").addEventListener("click", async () => {
+  if (!pendingInvitePayload) return;
+
+  const chosenAlias = acceptAliasInput.value.trim() || pendingInvitePayload.email.split("@")[0];
+  usernameInput.value = chosenAlias;
+  secretKeyInput.value = pendingInvitePayload.key;
+  updateProfileUI();
+
+  // Pindah ke saluran yang diundang
+  currentChannel = pendingInvitePayload.channel || "okhema";
+  document.querySelectorAll(".channel-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.channel === currentChannel);
+  });
+  document.getElementById("current-channel-title").textContent = `# ${currentChannel}`;
+
+  // Perbarui status undangan menjadi ACCEPTED & kabari tab lain via BroadcastChannel
+  const localInvites = getStoredInvites();
+  const idx = localInvites.findIndex((i) => i.id === pendingInvitePayload.id);
+  if (idx !== -1) {
+    localInvites[idx].status = "accepted";
+    localInvites[idx].acceptedBy = chosenAlias;
+  } else {
+    localInvites.push({
+      id: pendingInvitePayload.id,
+      email: pendingInvitePayload.email,
+      inviter: pendingInvitePayload.inviter,
+      status: "accepted",
+      acceptedBy: chosenAlias,
+      createdAt: Date.now()
+    });
+  }
+  localStorage.setItem(INVITE_KEY, JSON.stringify(localInvites));
+  syncChannel.postMessage({ type: "INVITE_UPDATE" });
+  renderInviteList();
+
+  window.history.replaceState({}, document.title, window.location.pathname);
+  acceptModal.classList.add("hidden");
+
+  await sendEncryptedPayload({
+    text: `🐾 [${chosenAlias}] telah menerima undangan email (ACC) dan bergabung ke brankas terenkripsi!`
+  });
+});
+
+document.getElementById("btn-decline-invite").addEventListener("click", () => {
+  window.history.replaceState({}, document.title, window.location.pathname);
+  acceptModal.classList.add("hidden");
+});
+
+function getStoredInvites() {
+  try {
+    return JSON.parse(localStorage.getItem(INVITE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function renderInviteList() {
+  const invites = getStoredInvites();
+  if (invites.length === 0) {
+    inviteStatusList.innerHTML = `<small style="color: var(--text-muted); font-size: 11px; padding-left: 6px;">Belum ada undangan dikirim.</small>`;
+    return;
+  }
+  inviteStatusList.innerHTML = "";
+  invites.slice().reverse().forEach((inv) => {
+    const item = document.createElement("div");
+    item.className = "invite-badge-item";
+    const isAcc = inv.status === "accepted";
+    item.innerHTML = `
+      <span class="email-txt" title="${escapeHTML(inv.email)}">${escapeHTML(inv.email)}</span>
+      <span class="status-pill ${isAcc ? "accepted" : "pending"}">${isAcc ? "✓ ACC" : "Menunggu"}</span>
+    `;
+    inviteStatusList.appendChild(item);
+  });
+}
+
+// =========================================================================
+// STIKER, CHANNEL, FILE & PENGIRIMAN TERENKRIPSI (LOCAL STORAGE)
+// =========================================================================
 function initStickerDrawer() {
   stickerGrid.innerHTML = "";
   CIPHER_STICKERS.forEach((st) => {
@@ -172,12 +346,10 @@ initStickerDrawer();
 document.getElementById("btn-sticker-toggle").addEventListener("click", () => {
   stickerDrawer.classList.toggle("hidden");
 });
-
 document.getElementById("btn-close-sticker").addEventListener("click", () => {
   stickerDrawer.classList.add("hidden");
 });
 
-// Navigasi Channel
 document.querySelectorAll(".channel-item").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".channel-item").forEach((b) => b.classList.remove("active"));
@@ -191,12 +363,11 @@ document.querySelectorAll(".channel-item").forEach((btn) => {
   });
 });
 
-// Penanganan Pilih File
 fileInput.addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
   if (file.size > 3 * 1024 * 1024) {
-    alert("Batas ukuran artefak untuk simulasi localStorage adalah 3 MB.");
+    alert("Batas ukuran artefak untuk localStorage adalah 3 MB.");
     fileInput.value = "";
     return;
   }
@@ -213,7 +384,6 @@ function clearFileSelection() {
   filePreview.classList.add("hidden");
 }
 
-// Fungsi Utama Segel & Kirim (Teks, File, maupun Stiker)
 async function sendEncryptedPayload({ text = "", filePayload = null, stickerId = null }) {
   const passphrase = secretKeyInput.value;
   if (!passphrase) {
@@ -238,7 +408,6 @@ async function sendEncryptedPayload({ text = "", filePayload = null, stickerId =
   renderAllMessages();
 }
 
-// Submit Form Chat
 chatForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = messageInput.value.trim();
@@ -275,7 +444,6 @@ function escapeHTML(str) {
   return div.innerHTML;
 }
 
-// Render Pesan, Stiker Terdekripsi, & Okhema Public Ledger
 async function renderAllMessages() {
   const packets = getStoredPackets().filter((p) => p.channel === currentChannel);
   const passphrase = secretKeyInput.value;
@@ -289,7 +457,6 @@ async function renderAllMessages() {
   }
 
   for (const packet of packets) {
-    // 1. Panel Inspector (Sisi Server/Pengintai)
     const packetEl = document.createElement("div");
     packetEl.className = "packet-box";
     packetEl.innerHTML = `
@@ -299,7 +466,6 @@ async function renderAllMessages() {
     `;
     inspectorContent.prepend(packetEl);
 
-    // 2. Dekripsi di Sisi Penerima
     const msgEl = document.createElement("div");
     try {
       const unsealed = await CiferaCrypto.unsealPacket(packet, passphrase);
@@ -370,23 +536,35 @@ async function renderAllMessages() {
   messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
-syncChannel.onmessage = () => renderAllMessages();
-window.addEventListener("storage", () => renderAllMessages());
+// Sinkronisasi realtime antar-tab browser
+syncChannel.onmessage = () => {
+  renderAllMessages();
+  renderInviteList();
+};
+window.addEventListener("storage", () => {
+  renderAllMessages();
+  renderInviteList();
+});
 
 document.getElementById("btn-clear").addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(INVITE_KEY);
   syncChannel.postMessage({ type: "CLEAR" });
   renderAllMessages();
+  renderInviteList();
 });
 
 document.getElementById("btn-info").addEventListener("click", () => {
   alert(
     "📜 Protokol Kriptografi CIFERA // VAULT:\n\n" +
     "1. Key Derivation: PBKDF2-SHA256 (100.000 iterasi dari Coreflame Key)\n" +
-    "2. Enkripsi Pesan, Stiker & Artefak: AES-256-GCM (Authenticated Encryption)\n" +
-    "3. Keutuhan File (Golden Fleece Seal): Hash SHA-256 + Enkripsi Metadata Nama File\n" +
-    "4. Kerahasiaan Pengirim (Veil of Zagreus): Sealed Sender — identitas pengirim dienkripsi di dalam payload sehingga server hanya melihat 'Shadow-Courier [Hidden]'."
+    "2. Enkripsi Pesan, Stiker & Artefak: AES-256-GCM\n" +
+    "3. Keutuhan File (Golden Fleece Seal): Hash SHA-256 + Enkripsi Metadata\n" +
+    "4. Kerahasiaan Pengirim (Veil of Zagreus): Sealed Sender\n" +
+    "5. Cryptographic Email Invite: Pertukaran kunci melalui tautan undangan ACC."
   );
 });
 
 renderAllMessages();
+renderInviteList();
+checkIncomingInvite();
