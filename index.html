@@ -4,141 +4,149 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080910">
-  <meta name="description" content="Project Cipher — Quantum Cryptographic Transmission. Encrypt, conceal, transmit, decrypt.">
-  <title>PROJECT-CIPHER | Quantum Cryptographic Transmission</title>
+  <meta name="description" content="Project Cipher — secure messages and files through the trickery of Chrysos Heir Cipher.">
+  <title>PROJECT CIPHER — Chrysos Heir of Trickery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      theme: { extend: {
-        colors: { void:'#080910', night:'#111326', quantum:'#7c3aed', neon:'#00eaff', antique:'#d4af37', silver:'#e8e9f2' },
-        fontFamily: { sans:['Manrope','sans-serif'], myth:['Cinzel','serif'] },
-        boxShadow: { glow:'0 0 45px rgba(124,58,237,.28)', cyan:'0 0 32px rgba(0,234,255,.22)' }
-      }}
-    }
+    tailwind.config = { theme: { extend: { colors: {
+      void: '#080910', night: '#11152b', violet: '#7660d8', lilac: '#b7a4ff',
+      coin: '#d8b66a', cyan: '#77d8ed', mist: '#d9d8e8'
+    }, fontFamily: { display: ['Cinzel','serif'], sans: ['Manrope','sans-serif'] } } } };
   </script>
   <style>
-    :root{color-scheme:dark}
-    body{background:#080910;color:#e8e9f2;font-family:Manrope,sans-serif}
-    .starfield{background-image:radial-gradient(1px 1px at 10% 20%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 75% 12%,#00eaff99 50%,transparent 100%),radial-gradient(2px 2px at 44% 72%,#d4af3788 50%,transparent 100%),radial-gradient(1px 1px at 88% 80%,#fff8 50%,transparent 100%);background-size:280px 280px}
-    .glass{background:linear-gradient(135deg,rgba(31,27,56,.72),rgba(12,14,26,.78));border:1px solid rgba(212,175,55,.24);backdrop-filter:blur(18px)}
-    .hero-title{background:linear-gradient(110deg,#fff 10%,#d7c6ff 48%,#d4af37 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .character-float{animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 42px rgba(111,67,255,.24))}
-    .coin-float{animation:coin 5s ease-in-out infinite}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-    @keyframes coin{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(12deg)}}
-    .grid-glow{background-image:linear-gradient(rgba(124,58,237,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.06) 1px,transparent 1px);background-size:48px 48px}
-    ::selection{background:#7c3aed;color:white}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    :root{--void:#080910;--night:#11152b;--violet:#7660d8;--lilac:#b7a4ff;--gold:#d8b66a;--cyan:#77d8ed}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--void);color:#eeeef7;font-family:Manrope,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 22%,rgba(103,76,190,.19),transparent 36%),radial-gradient(ellipse at 12% 78%,rgba(28,88,145,.13),transparent 35%),linear-gradient(135deg,#080910,#0c1020 55%,#080910)}
+    .stars{position:fixed;inset:0;pointer-events:none;opacity:.32;z-index:-1;background-image:radial-gradient(1px 1px at 8% 16%,#fff 99%,transparent),radial-gradient(1px 1px at 74% 12%,#d8b66a 99%,transparent),radial-gradient(1px 1px at 43% 68%,#b7a4ff 99%,transparent),radial-gradient(1px 1px at 91% 77%,#fff 99%,transparent),radial-gradient(1px 1px at 24% 48%,#77d8ed 99%,transparent);background-size:370px 290px}
+    .glass{background:linear-gradient(135deg,rgba(32,35,64,.72),rgba(14,17,34,.72));border:1px solid rgba(216,182,106,.24);box-shadow:0 18px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+    .gold-line{background:linear-gradient(90deg,transparent,var(--gold),var(--lilac),transparent);height:1px}
+    .hero-art{filter:drop-shadow(0 25px 55px rgba(109,76,210,.34)) drop-shadow(0 8px 22px rgba(216,182,106,.15));animation:float 6s ease-in-out infinite;transform-origin:center}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+    .coin-orbit{position:absolute;inset:7%;border:1px solid rgba(216,182,106,.28);border-radius:50%;transform:rotate(-23deg) scaleY(.72);animation:orbit 22s linear infinite}
+    .coin-orbit:before,.coin-orbit:after{content:"";position:absolute;width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:#29203b;box-shadow:0 0 22px rgba(216,182,106,.8)}
+    .coin-orbit:before{top:8%;left:15%}.coin-orbit:after{bottom:12%;right:13%}
+    @keyframes orbit{to{transform:rotate(337deg) scaleY(.72)}}
+    .coin-button{position:relative;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
+    .coin-button:hover{transform:translateY(-3px);box-shadow:0 0 28px rgba(216,182,106,.28)}
+    .coin-button img{position:absolute;width:62px;height:62px;object-fit:contain;right:-22px;top:-40px;opacity:0;transform:translateY(12px) scale(.75);transition:.25s;pointer-events:none}
+    .coin-button:hover img{opacity:1;transform:translateY(0) scale(1);animation:hop .65s ease-in-out infinite alternate}
+    @keyframes hop{to{transform:translateY(-9px) scale(1.04)}}
+    .emot-peek{position:absolute;width:92px;height:92px;object-fit:contain;right:14px;top:-58px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));animation:peek 4.5s ease-in-out infinite}
+    @keyframes peek{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-7px) rotate(-3deg)}}
+    .section-anchor{scroll-margin-top:95px}
+    .ability-card{transition:transform .25s,border-color .25s,background .25s}
+    .ability-card:hover{transform:translateY(-6px);border-color:rgba(183,164,255,.6);background:rgba(67,54,111,.25)}
+    .widget-panel{transform-origin:bottom right;transition:opacity .2s,transform .2s}
+    .widget-panel.closed{opacity:0;transform:scale(.92) translateY(10px);pointer-events:none}
+    .widget-avatar{width:48px;height:48px;object-fit:contain;background:#1b1a31;border-radius:50%;border:1px solid rgba(216,182,106,.45)}
+    .section-kicker{letter-spacing:.25em;color:var(--gold);font-size:.68rem;font-weight:800;text-transform:uppercase}
+    .text-gradient{background:linear-gradient(100deg,#fff 10%,#c7b9ff 55%,#e7c97d);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .app-frame{width:100%;height:920px;border:0;border-radius:18px;background:#0b1020}
+    @media(max-width:768px){.hero-art{max-height:54vh}.coin-orbit{inset:0}.app-frame{height:1050px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
-<body class="overflow-x-hidden">
-  <div class="fixed inset-0 -z-10 starfield grid-glow opacity-70"></div>
-  <div class="fixed -top-40 right-[-10rem] -z-10 h-[32rem] w-[32rem] rounded-full bg-violet-700/20 blur-[130px]"></div>
-  <div class="fixed bottom-[-15rem] left-[-10rem] -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[130px]"></div>
-
-  <header class="sticky top-0 z-50 border-b border-antique/20 bg-void/80 backdrop-blur-xl">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-      <a href="#home" class="flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-xl border border-antique/50 bg-antique/10 text-2xl text-antique">✦</span>
-        <span><b class="font-myth text-sm tracking-[.18em] text-white">PROJECT-CIPHER</b><small class="mt-1 block text-[9px] tracking-[.2em] text-antique">QUANTUM CRYPTOGRAPHIC TRANSMISSION</small></span>
-      </a>
-      <button id="menuButton" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-neon md:hidden" aria-label="Buka navigasi">☰</button>
-      <div id="navLinks" class="absolute left-0 right-0 top-full hidden flex-col gap-5 border-b border-antique/20 bg-void/95 px-6 py-6 text-xs uppercase tracking-[.16em] md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0">
-        <a class="nav-link text-white/65 transition hover:text-neon" href="#home">Overview</a>
-        <a class="nav-link text-white/65 transition hover:text-neon" href="#protocols">Protocols</a>
-        <a class="nav-link text-white/65 transition hover:text-neon" href="#features">Features</a>
-        <a class="nav-link text-white/65 transition hover:text-neon" href="#about">About</a>
-        <a href="vault.html" class="rounded-lg border border-antique/50 bg-antique/10 px-5 py-3 font-bold text-antique transition hover:bg-antique hover:text-void">Enter the Vault ↗</a>
+<body>
+  <div class="stars"></div>
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#080910]/75 backdrop-blur-xl">
+    <nav class="mx-auto max-w-7xl px-5 md:px-8 h-[76px] flex items-center justify-between">
+      <a href="#home" class="font-display tracking-[.18em] text-sm md:text-base text-white">PROJECT <span class="text-[#d8b66a]">CIPHER</span></a>
+      <div class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase text-white/65">
+        <a class="hover:text-[#d8b66a] transition" href="#home">Overview</a><a class="hover:text-[#d8b66a] transition" href="#trickery">Trickery</a><a class="hover:text-[#d8b66a] transition" href="#protocol">Protocol</a><a class="hover:text-[#d8b66a] transition" href="#vault">Vault</a>
       </div>
+      <a href="#vault" class="rounded-full border border-[#d8b66a]/60 px-4 py-2 text-[10px] md:text-xs tracking-widest uppercase text-[#e8ce91] hover:bg-[#d8b66a]/10 transition">Enter the Vault ↗</a>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="relative mx-auto grid min-h-[calc(100vh-76px)] max-w-7xl items-center gap-8 px-5 py-14 lg:grid-cols-[1.02fr_.98fr] lg:px-8 lg:py-16">
-      <div class="relative z-10 order-2 lg:order-1">
-        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-[10px] font-bold tracking-[.2em] text-violet-200">
-          <span class="h-2 w-2 animate-pulse rounded-full bg-neon shadow-cyan"></span> QUANTUM · PATH OF NIHILITY
+    <section id="home" class="min-h-screen pt-28 md:pt-32 pb-16 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[.92fr_1.08fr] gap-8 items-center min-h-[78vh]">
+        <div class="relative z-10 order-2 lg:order-1">
+          <div class="flex items-center gap-3 mb-7"><span class="w-10 h-px bg-[#d8b66a]"></span><span class="section-kicker">Chrysos Heir of Trickery · Amphoreus</span></div>
+          <p class="text-xs tracking-[.35em] text-[#a99be4] mb-4 uppercase">A little mischief. A lot of mystery.</p>
+          <h1 class="font-display text-5xl sm:text-6xl xl:text-7xl leading-[1.08] font-bold"><span class="text-gradient">CIPHER</span><span class="block text-white/90 text-3xl sm:text-4xl xl:text-5xl mt-3">THE ART OF<br>HIDDEN TRUTH.</span></h1>
+          <p class="max-w-xl mt-7 text-sm md:text-base leading-8 text-[#b7b7ca]">Di balik setiap pesan, ada rahasia yang menunggu untuk ditemukan. Kirim pesan dan artefak melalui brankas digital bertema trikery—dengan enkripsi, pemeriksaan integritas, dan identitas samaran.</p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#vault" class="rounded-full bg-gradient-to-r from-[#8068db] to-[#5142a1] px-7 py-4 text-xs font-extrabold tracking-[.16em] uppercase shadow-[0_0_32px_rgba(118,96,216,.28)] hover:brightness-110 transition">Open the Vault <span class="ml-2">↗</span></a>
+            <a href="#protocol" class="rounded-full border border-white/15 px-7 py-4 text-xs font-bold tracking-[.16em] uppercase text-white/75 hover:border-[#d8b66a]/60 transition">Explore Protocol</a>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-12 max-w-xl">
+            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#e7c97d]">AES-256</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">Message Seal</div></div>
+            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#b7a4ff]">SHA-256</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">File Integrity</div></div>
+            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#77d8ed]">VEIL</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">Sender Alias</div></div>
+          </div>
         </div>
-        <p class="mb-3 text-[10px] font-bold tracking-[.34em] text-antique">CHRYSOS HEIR OF TRICKERY</p>
-        <h1 class="hero-title font-myth text-6xl font-extrabold leading-[.98] tracking-[-.05em] sm:text-7xl lg:text-[6.4rem]">PROJECT-<br><span class="text-antique">CIPHER</span></h1>
-        <h2 class="mt-7 max-w-xl font-myth text-xl leading-relaxed text-white/85 sm:text-2xl">Encrypt. Conceal. <span class="text-neon">Transmit.</span> Decrypt.</h2>
-        <p class="mt-5 max-w-xl text-sm leading-8 text-slate-400">A cryptographic transmission platform inspired by the art of Trickery. Protect your messages, preserve your files, and keep your identity concealed.</p>
-        <blockquote class="mt-6 border-l-2 border-antique/70 pl-4 font-myth text-sm italic leading-7 text-violet-100/80">“A little secret can change the world.”<span class="mt-1 block font-sans text-[10px] not-italic tracking-widest text-antique">— CIPHER</span></blockquote>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="vault.html" class="group inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-4 text-xs font-extrabold uppercase tracking-[.13em] text-white shadow-glow transition hover:-translate-y-1 hover:brightness-125">Explore the System <span class="text-lg transition group-hover:translate-x-1">↗</span></a>
-          <a href="#protocols" class="inline-flex items-center rounded-lg border border-white/15 px-6 py-4 text-xs font-bold uppercase tracking-[.13em] text-slate-300 transition hover:border-neon/60 hover:text-neon">Discover Protocols</a>
-        </div>
-        <div class="mt-12 grid max-w-2xl grid-cols-3 gap-3">
-          <div class="glass rounded-xl p-4"><span class="text-xl text-antique">⌑</span><p class="mt-3 text-[10px] font-extrabold tracking-wider text-white">AES-256-GCM</p><p class="mt-1 text-[9px] text-slate-500">Secure encryption</p></div>
-          <div class="glass rounded-xl p-4"><span class="text-xl text-neon">⟡</span><p class="mt-3 text-[10px] font-extrabold tracking-wider text-white">ECDH + HKDF</p><p class="mt-1 text-[9px] text-slate-500">Key exchange</p></div>
-          <div class="glass rounded-xl p-4"><span class="text-xl text-violet-300">◈</span><p class="mt-3 text-[10px] font-extrabold tracking-wider text-white">SHA-256</p><p class="mt-1 text-[9px] text-slate-500">Integrity check</p></div>
+        <div class="relative order-1 lg:order-2 min-h-[420px] md:min-h-[610px] flex items-center justify-center">
+          <div class="absolute w-[75%] aspect-square rounded-full bg-[#6c4bc3]/15 blur-[85px]"></div>
+          <div class="coin-orbit"></div><div class="absolute inset-[15%] rounded-full border border-dashed border-[#b7a4ff]/20 rotate-12"></div>
+          <img src="assets/images/cipher-art.png" alt="Cipher — Chrysos Heir of Trickery" class="hero-art relative z-10 max-h-[70vh] w-auto max-w-full object-contain" fetchpriority="high">
+          <div class="absolute bottom-5 right-0 md:right-8 z-20 glass rounded-xl px-5 py-3"><div class="section-kicker mb-1">The Trickster</div><div class="font-display text-lg text-white">CIPHER <span class="text-[#d8b66a]">✦</span></div><div class="text-[10px] text-white/45 tracking-widest uppercase">Quantum · Nihility</div></div>
         </div>
       </div>
-
-      <div class="relative order-1 mx-auto flex w-full max-w-[590px] items-center justify-center lg:order-2">
-        <div class="absolute h-[72%] w-[72%] rounded-full bg-violet-600/20 blur-[85px]"></div>
-        <div class="absolute h-[78%] w-[78%] rounded-full border border-violet-300/15"></div>
-        <div class="absolute h-[92%] w-[92%] rotate-[-22deg] rounded-[48%] border border-antique/20"></div>
-        <div class="coin-float absolute left-[8%] top-[20%] z-20 grid h-12 w-12 place-items-center rounded-full border border-antique bg-gradient-to-br from-yellow-200 to-amber-700 text-xl text-amber-950 shadow-[0_0_35px_rgba(212,175,55,.5)]">✦</div>
-        <div class="coin-float absolute bottom-[17%] right-[5%] z-20 grid h-10 w-10 place-items-center rounded-full border border-antique/80 bg-amber-500/20 text-antique shadow-[0_0_28px_rgba(212,175,55,.45)]" style="animation-delay:1.4s">◈</div>
-        <img src="assets/images/cipher-art.png" alt="Ilustrasi karakter original pencuri bayangan berambut silver, bertelinga kucing, dengan jubah gelap dan koin emas" class="character-float relative z-10 max-h-[76vh] w-auto max-w-full object-contain" fetchpriority="high">
-        <div class="glass absolute bottom-5 left-0 z-20 rounded-xl px-4 py-3 sm:bottom-10">
-          <p class="text-[9px] tracking-[.2em] text-neon">IDENTITY STATUS</p><p class="mt-1 text-xs font-bold text-white">VEILED / ANONYMOUS</p>
-        </div>
-        <div class="absolute right-0 top-10 z-20 hidden rotate-90 text-[9px] tracking-[.35em] text-antique/70 sm:block">THE THIEF STAR · CIFERA</div>
-      </div>
+      <div class="absolute bottom-0 left-0 right-0 gold-line opacity-50"></div>
     </section>
 
-    <section id="protocols" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-      <div class="reveal mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="text-[10px] font-bold tracking-[.3em] text-neon">CRYPTOGRAPHIC CORE / 01</p><h2 class="mt-3 font-myth text-3xl text-white sm:text-4xl">The <span class="text-antique">Protocols</span></h2></div><p class="max-w-lg text-xs leading-7 text-slate-400">A layered cryptographic design for confidentiality, key establishment, and data integrity.</p></div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <article class="reveal glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-antique/60"><span class="text-3xl text-antique">⌑</span><p class="mt-6 text-[9px] tracking-[.2em] text-neon">CONFIDENTIALITY</p><h3 class="mt-2 font-myth text-xl">AES-256-GCM</h3><p class="mt-3 text-xs leading-6 text-slate-400">Authenticated encryption for protected messages and binary files.</p></article>
-        <article class="reveal glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-antique/60"><span class="text-3xl text-neon">⟡</span><p class="mt-6 text-[9px] tracking-[.2em] text-neon">KEY AGREEMENT</p><h3 class="mt-2 font-myth text-xl">ECDH P-256</h3><p class="mt-3 text-xs leading-6 text-slate-400">Establish a shared secret without transmitting private keys.</p></article>
-        <article class="reveal glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-antique/60"><span class="text-3xl text-violet-300">⌘</span><p class="mt-6 text-[9px] tracking-[.2em] text-neon">KEY DERIVATION</p><h3 class="mt-2 font-myth text-xl">HKDF-SHA-256</h3><p class="mt-3 text-xs leading-6 text-slate-400">Derive an encryption key from the shared secret and fresh salt.</p></article>
-        <article class="reveal glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-antique/60"><span class="text-3xl text-antique">◉</span><p class="mt-6 text-[9px] tracking-[.2em] text-neon">FINGERPRINT</p><h3 class="mt-2 font-myth text-xl">SHA-256</h3><p class="mt-3 text-xs leading-6 text-slate-400">Create file fingerprints for integrity comparison and auditing.</p></article>
-      </div>
-    </section>
-
-    <section id="features" class="border-y border-white/5 bg-gradient-to-b from-night/80 to-void/80">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2 lg:items-center lg:px-8">
-        <div class="reveal"><p class="text-[10px] font-bold tracking-[.3em] text-neon">THE VAULT / 02</p><h2 class="mt-3 font-myth text-3xl leading-tight text-white sm:text-4xl">Your secrets.<br><span class="text-antique">Your rules.</span></h2><p class="mt-5 max-w-lg text-xs leading-7 text-slate-400">Open the secure workspace to explore encrypted messaging, protected file sharing, anonymous display identities, and cryptographic inspection tools.</p><a href="vault.html" class="mt-8 inline-flex items-center gap-3 rounded-lg border border-antique/50 px-6 py-4 text-xs font-bold uppercase tracking-widest text-antique transition hover:bg-antique hover:text-void">Enter CIFERA Vault <span>↗</span></a></div>
-        <div class="reveal grid grid-cols-2 gap-3">
-          <div class="glass rounded-2xl p-5"><span class="text-2xl text-neon">▣</span><h3 class="mt-4 text-sm font-bold">Secure Messages</h3><p class="mt-2 text-[10px] leading-5 text-slate-400">Encrypt and decrypt text payloads.</p></div>
-          <div class="glass mt-8 rounded-2xl p-5"><span class="text-2xl text-antique">⇧</span><h3 class="mt-4 text-sm font-bold">File Protection</h3><p class="mt-2 text-[10px] leading-5 text-slate-400">Preserve binary data and verify hashes.</p></div>
-          <div class="glass rounded-2xl p-5"><span class="text-2xl text-violet-300">♙</span><h3 class="mt-4 text-sm font-bold">Sender Privacy</h3><p class="mt-2 text-[10px] leading-5 text-slate-400">Use a pseudonymous display identity.</p></div>
-          <div class="glass mt-8 rounded-2xl p-5"><span class="text-2xl text-neon">⌁</span><h3 class="mt-4 text-sm font-bold">Integrity Check</h3><p class="mt-2 text-[10px] leading-5 text-slate-400">Detect tampering with authenticated data.</p></div>
+    <section id="trickery" class="section-anchor py-24 md:py-28">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-12 items-center">
+          <div><p class="section-kicker mb-4">The Chrysos Heir</p><h2 class="font-display text-3xl md:text-5xl leading-tight">A clever hand<br><span class="text-gradient">hides the truth.</span></h2><p class="mt-6 text-sm leading-8 text-white/55 max-w-lg">Terinspirasi dari Cipher dan tema pencurian bayangan di Amphoreus, Project Cipher mengubah konsep “trickery” menjadi pengalaman komunikasi digital: pesan disegel, file diperiksa, dan pengirim dapat menggunakan alias.</p>
+            <button id="coinBtn" class="coin-button mt-8 inline-flex items-center gap-3 rounded-full border border-[#d8b66a]/60 bg-[#d8b66a]/10 px-6 py-3 text-xs font-bold tracking-widest uppercase text-[#f0d99f]">🪙 Flip a Coin <img src="assets/images/cipher-emot.png" alt=""></button>
+            <p id="coinQuote" class="mt-4 text-xs italic text-[#b7a4ff] min-h-5">“Every secret has its price.”</p>
+          </div>
+          <div class="relative glass rounded-3xl p-7 md:p-10 mt-8 lg:mt-0">
+            <img src="assets/images/cipher-emot.png" alt="Cipher emot mengintip" class="emot-peek">
+            <div class="flex items-center justify-between gap-4"><div><p class="section-kicker mb-2">Character File / 001</p><h3 class="font-display text-2xl md:text-3xl">Cipher</h3></div><span class="rounded-full border border-[#d8b66a]/40 px-3 py-1 text-[10px] tracking-widest text-[#e7c97d]">AMPHOREUS</span></div>
+            <div class="gold-line my-6 opacity-60"></div>
+            <div class="grid grid-cols-2 gap-y-6 gap-x-4 text-sm"><div><p class="text-[10px] uppercase tracking-widest text-white/35">Path</p><p class="mt-1 text-[#c5b8ff]">Nihility</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Combat Type</p><p class="mt-1 text-[#77d8ed]">Quantum</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Title</p><p class="mt-1">Chrysos Heir of Trickery</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Signature Motif</p><p class="mt-1 text-[#e7c97d]">Zagreus’ Coin</p></div></div>
+            <p class="mt-7 text-xs leading-6 text-white/45">Fan-made project interface. Honkai: Star Rail and Cipher belong to their respective rights holders.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="mx-auto max-w-7xl px-5 py-20 text-center lg:px-8">
-      <p class="text-[10px] font-bold tracking-[.3em] text-neon">A LITTLE TRICKERY, A LOT OF SECURITY</p>
-      <h2 class="mx-auto mt-4 max-w-3xl font-myth text-3xl leading-relaxed text-white sm:text-4xl">Nothing travels safer than a secret <span class="text-antique">well protected.</span></h2>
-      <p class="mx-auto mt-5 max-w-2xl text-xs leading-7 text-slate-400">Project Cipher is an academic cryptography project. The landing page introduces the system; the Vault contains the interactive application.</p>
-      <a href="vault.html" class="mt-8 inline-flex rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-8 py-4 text-xs font-extrabold uppercase tracking-widest text-white shadow-glow transition hover:-translate-y-1">Launch Project Cipher ↗</a>
+    <section id="protocol" class="section-anchor py-24 bg-gradient-to-b from-transparent via-[#17152b]/45 to-transparent">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14"><p class="section-kicker mb-4">The hidden mechanism</p><h2 class="font-display text-3xl md:text-5xl">Trickery meets <span class="text-gradient">cryptography.</span></h2><p class="mt-5 text-sm leading-7 text-white/50">Fitur yang sudah dibangun dalam aplikasi CIFERA // VAULT.</p></div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#e7c97d] mb-6">✧</div><p class="section-kicker mb-2">01 / Message Seal</p><h3 class="font-display text-xl">AES-256-GCM</h3><p class="mt-4 text-sm leading-7 text-white/50">Menyegel pesan dan payload dengan enkripsi terautentikasi untuk membantu menjaga kerahasiaan serta mendeteksi perubahan data.</p></article>
+          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#b7a4ff] mb-6">◇</div><p class="section-kicker mb-2">02 / Golden Fleece</p><h3 class="font-display text-xl">SHA-256 Integrity</h3><p class="mt-4 text-sm leading-7 text-white/50">File dilengkapi checksum SHA-256 agar penerima dapat memeriksa apakah konten berubah setelah dikirim.</p></article>
+          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#77d8ed] mb-6">☾</div><p class="section-kicker mb-2">03 / Veil of Zagreus</p><h3 class="font-display text-xl">Sender Alias</h3><p class="mt-4 text-sm leading-7 text-white/50">Mode anonim menyamarkan nama pengirim di dalam tampilan aplikasi. Ini bukan anonimitas jaringan dan tidak menyembunyikan alamat IP.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vault" class="section-anchor py-24">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"><div><p class="section-kicker mb-3">CIFERA // VAULT</p><h2 class="font-display text-3xl md:text-5xl">Enter the <span class="text-gradient">secret room.</span></h2><p class="mt-4 text-sm text-white/50 max-w-xl">Aplikasi UAS yang sebelumnya sudah kamu buat tetap dipertahankan dan ditampilkan sebagai bagian dari website ini.</p></div><a href="vault.html" target="_blank" rel="noopener" class="text-xs tracking-widest uppercase text-[#e7c97d] border-b border-[#d8b66a]/50 pb-2 self-start md:self-auto">Open separately ↗</a></div>
+        <div class="glass rounded-2xl p-2 md:p-3"><iframe class="app-frame rounded-xl" src="vault.html" title="CIFERA Vault encrypted chat application" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
+        <p class="mt-4 text-[11px] text-white/35">Jika aplikasi di dalam bingkai tidak tampil, gunakan tautan “Open separately”. Aplikasi lama tetap berada di file vault.html agar fungsi aslinya tidak hilang.</p>
+      </div>
     </section>
   </main>
 
-  <footer class="border-t border-antique/20 bg-black/30">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-8">
-      <div><b class="font-myth text-xs tracking-[.2em] text-white">PROJECT-CIPHER</b><p class="mt-1 text-[9px] tracking-wider text-slate-500">QUANTUM CRYPTOGRAPHIC TRANSMISSION</p></div>
-      <p class="max-w-xl text-[9px] leading-5 text-slate-500">Original fan-made character artwork for an academic project. Honkai: Star Rail and official character properties belong to HoYoverse. This project is not affiliated with HoYoverse.</p>
-      <span class="text-[9px] tracking-widest text-antique">© 2026</span>
+  <footer class="border-t border-white/10 py-9"><div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row justify-between gap-4 text-[10px] tracking-widest uppercase text-white/35"><span>© Project Cipher · Fan-made academic project</span><span>Crafted under the veil of Zagreus ✦</span></div></footer>
+
+  <div class="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
+    <div id="cipherWidget" class="widget-panel closed glass rounded-2xl w-[min(330px,calc(100vw-40px))] overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 p-4 border-b border-white/10 bg-[#211b3b]/70"><img src="assets/images/cipher-emot.png" class="widget-avatar" alt="Cipher avatar"><div class="flex-1"><p class="font-display text-sm">Cipher</p><p class="text-[10px] text-[#d8b66a] tracking-widest uppercase">Trickery Support</p></div><button id="widgetClose" aria-label="Tutup dialog" class="text-white/50 hover:text-white">✕</button></div>
+      <div class="p-4"><p class="text-sm leading-6 text-white/75">Psst... pesan rahasiamu aman di dalam Vault. Mau mencoba mengirim sesuatu?</p><a href="#vault" class="mt-4 inline-flex rounded-full bg-[#6d59c4] px-4 py-2 text-[10px] tracking-widest uppercase font-bold">Take me there ↗</a></div>
     </div>
-  </footer>
+    <button id="widgetToggle" aria-label="Buka dialog Cipher" class="glass rounded-full p-2 flex items-center gap-2 hover:border-[#d8b66a]/70 transition"><img src="assets/images/cipher-emot.png" class="w-12 h-12 object-contain" alt=""><span class="pr-3 text-[10px] tracking-widest uppercase text-[#e7c97d]">Ask Cipher</span></button>
+  </div>
 
   <script>
-    const menuButton=document.getElementById('menuButton');
-    const navLinks=document.getElementById('navLinks');
-    menuButton.addEventListener('click',()=>navLinks.classList.toggle('hidden'));
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.add('hidden')));
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const coinQuotes = ["Every secret has its price.","Heads, tails... either way, I win.","A little trick can change everything.","Keep your eyes on the coin."];
+    document.getElementById('coinBtn').addEventListener('click',()=>{
+      const q=coinQuotes[Math.floor(Math.random()*coinQuotes.length)];
+      document.getElementById('coinQuote').textContent='“'+q+'”';
+    });
+    const widget=document.getElementById('cipherWidget');
+    document.getElementById('widgetToggle').addEventListener('click',()=>widget.classList.toggle('closed'));
+    document.getElementById('widgetClose').addEventListener('click',()=>widget.classList.add('closed'));
   </script>
 </body>
 </html>
