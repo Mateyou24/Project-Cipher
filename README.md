@@ -1,70 +1,56 @@
 # PROJECT CIPHER — Mail of Mischief
 
-Project Cipher adalah website demonstrasi sederhana untuk mengirim email melalui akun Gmail pengguna sendiri. Antarmuka terinspirasi dari Cipher (Honkai: Star Rail).
+Project Cipher adalah website statis sederhana untuk menyiapkan email melalui Gmail. Antarmuka terinspirasi dari Cipher (Honkai: Star Rail).
+
+## Cara kerja
+
+1. Pengguna mengisi alamat Gmail penerima, subjek, dan isi pesan di Project Cipher.
+2. Website membuka halaman Compose Gmail dengan data tersebut sudah terisi.
+3. Pengguna memeriksa isi email lalu menekan **Send** di Gmail.
+
+**Penting:** Project Cipher tidak mengirim email secara otomatis. Pengiriman final dilakukan oleh pengguna di Gmail.
 
 ## Fitur
 
-- Login menggunakan Google Identity Services.
-- Meminta izin pengiriman email saja melalui scope Gmail `gmail.send`.
-- Menulis alamat penerima, subjek, dan isi pesan.
-- Mengirim email melalui Gmail API.
-- Tidak meminta atau menyimpan password Gmail pengguna.
+- Form sederhana untuk penerima, subjek, dan isi pesan.
+- Membuka Gmail Compose dengan isian otomatis.
+- Bisa digunakan dengan akun Gmail pengguna sendiri yang sudah login di browser.
+- Tidak memerlukan Google Cloud Console, OAuth Client ID, API key, database, atau backend.
+- Tidak meminta password maupun izin akses akun Google.
 
 ## Teknologi
 
 - HTML, CSS, dan JavaScript.
 - Tailwind CSS melalui CDN.
-- Google Identity Services (OAuth 2.0).
-- Gmail API.
+- Gmail Compose URL.
 
-## Konfigurasi Google Cloud
+## Menjalankan secara lokal
 
-Sebelum tombol login dapat digunakan, siapkan OAuth Client ID milik pemilik proyek.
+1. Download atau clone repository ini.
+2. Buka folder proyek.
+3. Buka `index.html` di browser.
+4. Isi form lalu tekan **Open Gmail**.
+5. Jika diminta, login ke Gmail di browser. Periksa email yang sudah disiapkan, kemudian tekan **Send**.
 
-1. Buka [Google Cloud Console](https://console.cloud.google.com/).
-2. Buat atau pilih sebuah project.
-3. Pada **APIs & Services → Library**, cari dan aktifkan **Gmail API**.
-4. Buka **Google Auth Platform** dan konfigurasi OAuth consent screen. Untuk demo terbatas, pilih tipe pengguna External dan tambahkan akun Gmail yang akan dipakai untuk pengujian sebagai Test user.
-5. Pada **Clients**, buat OAuth Client ID dengan application type **Web application**.
-6. Tambahkan origin GitHub Pages pada **Authorized JavaScript origins**:
-   `https://mateyou24.github.io`
-7. Simpan dan salin OAuth Client ID. Untuk alur JavaScript popup ini, masukkan origin saja; tidak perlu menambahkan path repository sebagai origin.
-8. Buka `index.html` dan ganti nilai berikut:
+Koneksi internet diperlukan untuk memuat Tailwind CSS, font, gambar eksternal yang digunakan, dan Gmail.
 
-   ```js
-   const GOOGLE_CLIENT_ID = "PASTE_YOUR_GOOGLE_CLIENT_ID_HERE";
-   ```
-
-   menjadi Client ID milikmu, misalnya `123456789-example.apps.googleusercontent.com`.
-
-**Penting:** Client ID bukan rahasia dan memang digunakan di browser. Jangan pernah menaruh OAuth Client Secret, refresh token, atau kredensial privat di repository frontend.
-
-## Aktifkan GitHub Pages
+## Deploy menggunakan GitHub Pages
 
 1. Buka repository **Settings → Pages**.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
+2. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
 3. Pilih branch `main` dan folder `/(root)`, lalu tekan **Save**.
-4. Tunggu proses deployment selesai. Alamat project biasanya:
+4. Tunggu proses deployment selesai.
+5. Website dapat diakses melalui:
+
    `https://mateyou24.github.io/Project-Cipher/`
 
-Jika repository memakai domain Pages yang berbeda, gunakan domain aktual tersebut pada konfigurasi OAuth **Authorized JavaScript origins**.
+## Batasan
 
-## Cara menggunakan
-
-1. Buka website GitHub Pages melalui HTTPS.
-2. Tekan **Connect with Google**.
-3. Pilih akun Google dan setujui izin pengiriman email.
-4. Isi alamat Gmail penerima, subjek, dan pesan.
-5. Tekan **Send message**. Periksa folder **Sent** di Gmail untuk memastikan pesan terkirim.
-
-## Catatan keamanan dan batasan
-
-- Access token dikelola sementara di memori halaman; website tidak menyimpannya ke localStorage atau database.
-- Tombol Sign out memutus sesi halaman dan meminta Google mencabut access token.
-- Jika token kedaluwarsa, pengguna perlu menghubungkan akun kembali.
-- Gmail API mengirim pesan atas nama akun yang sedang login. Email yang dikirim dapat dilihat di folder Sent Gmail.
-- OAuth consent screen dalam mode Testing hanya dapat digunakan oleh test users yang ditambahkan di Google Cloud. Untuk penggunaan publik yang lebih luas, pemilik aplikasi perlu menyelesaikan persyaratan verifikasi Google yang berlaku untuk scope Gmail.
-- Website statis GitHub Pages tidak memiliki server backend. Jangan menambahkan rahasia OAuth atau token jangka panjang ke kode frontend.
+- Website hanya menyiapkan email dan membuka Gmail; pengguna tetap harus menekan tombol **Send** di Gmail.
+- Jika browser belum login ke Gmail, pengguna perlu login terlebih dahulu.
+- Gmail Compose URL merupakan mekanisme praktis berbasis URL, bukan Gmail API. Perilakunya dapat bergantung pada browser dan akun Google.
+- Website tidak menyimpan data form ke server. Data penerima, subjek, dan isi pesan diteruskan ke URL Gmail untuk mengisi draft.
+- Jika tab baru diblokir, izinkan popup untuk website ini atau buka Gmail secara manual.
 
 ## Struktur proyek
 
@@ -78,4 +64,8 @@ Project-Cipher/
         └── cipher-emot.png
 ```
 
-File `vault.html` lama masih tersimpan di repository sebagai arsip dari versi sebelumnya dan tidak lagi digunakan oleh halaman utama.
+File `vault.html` lama masih tersimpan di repository sebagai arsip versi sebelumnya dan tidak digunakan oleh halaman utama.
+
+## Credits
+
+Fan-made academic project. Honkai: Star Rail and Cipher belong to their respective rights holders.
