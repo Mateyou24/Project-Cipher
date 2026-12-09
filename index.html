@@ -1,152 +1,292 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080910">
-  <meta name="description" content="Project Cipher — secure messages and files through the trickery of Chrysos Heir Cipher.">
-  <title>PROJECT CIPHER — Chrysos Heir of Trickery</title>
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="Project Cipher — a simple Gmail sender wrapped in Cipher's cosmic trickery.">
+  <title>PROJECT CIPHER — Mail of Mischief</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { theme: { extend: { colors: {
-      void: '#080910', night: '#11152b', violet: '#7660d8', lilac: '#b7a4ff',
-      coin: '#d8b66a', cyan: '#77d8ed', mist: '#d9d8e8'
-    }, fontFamily: { display: ['Cinzel','serif'], sans: ['Manrope','sans-serif'] } } } };
-  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    :root{--void:#080910;--night:#11152b;--violet:#7660d8;--lilac:#b7a4ff;--gold:#d8b66a;--cyan:#77d8ed}
+    :root{--bg:#090914;--panel:#14152a;--panel2:#1c1b35;--gold:#dfbd70;--lilac:#b8a6ff;--muted:#aaa8c0}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--void);color:#eeeef7;font-family:Manrope,sans-serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 22%,rgba(103,76,190,.19),transparent 36%),radial-gradient(ellipse at 12% 78%,rgba(28,88,145,.13),transparent 35%),linear-gradient(135deg,#080910,#0c1020 55%,#080910)}
-    .stars{position:fixed;inset:0;pointer-events:none;opacity:.32;z-index:-1;background-image:radial-gradient(1px 1px at 8% 16%,#fff 99%,transparent),radial-gradient(1px 1px at 74% 12%,#d8b66a 99%,transparent),radial-gradient(1px 1px at 43% 68%,#b7a4ff 99%,transparent),radial-gradient(1px 1px at 91% 77%,#fff 99%,transparent),radial-gradient(1px 1px at 24% 48%,#77d8ed 99%,transparent);background-size:370px 290px}
-    .glass{background:linear-gradient(135deg,rgba(32,35,64,.72),rgba(14,17,34,.72));border:1px solid rgba(216,182,106,.24);box-shadow:0 18px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px)}
-    .gold-line{background:linear-gradient(90deg,transparent,var(--gold),var(--lilac),transparent);height:1px}
-    .hero-art{filter:drop-shadow(0 25px 55px rgba(109,76,210,.34)) drop-shadow(0 8px 22px rgba(216,182,106,.15));animation:float 6s ease-in-out infinite;transform-origin:center}
-    @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
-    .coin-orbit{position:absolute;inset:7%;border:1px solid rgba(216,182,106,.28);border-radius:50%;transform:rotate(-23deg) scaleY(.72);animation:orbit 22s linear infinite}
-    .coin-orbit:before,.coin-orbit:after{content:"";position:absolute;width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:#29203b;box-shadow:0 0 22px rgba(216,182,106,.8)}
-    .coin-orbit:before{top:8%;left:15%}.coin-orbit:after{bottom:12%;right:13%}
-    @keyframes orbit{to{transform:rotate(337deg) scaleY(.72)}}
-    .coin-button{position:relative;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
-    .coin-button:hover{transform:translateY(-3px);box-shadow:0 0 28px rgba(216,182,106,.28)}
-    .coin-button img{position:absolute;width:62px;height:62px;object-fit:contain;right:-22px;top:-40px;opacity:0;transform:translateY(12px) scale(.75);transition:.25s;pointer-events:none}
-    .coin-button:hover img{opacity:1;transform:translateY(0) scale(1);animation:hop .65s ease-in-out infinite alternate}
-    @keyframes hop{to{transform:translateY(-9px) scale(1.04)}}
-    .emot-peek{position:absolute;width:92px;height:92px;object-fit:contain;right:14px;top:-58px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));animation:peek 4.5s ease-in-out infinite}
-    @keyframes peek{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-7px) rotate(-3deg)}}
-    .section-anchor{scroll-margin-top:95px}
-    .ability-card{transition:transform .25s,border-color .25s,background .25s}
-    .ability-card:hover{transform:translateY(-6px);border-color:rgba(183,164,255,.6);background:rgba(67,54,111,.25)}
-    .widget-panel{transform-origin:bottom right;transition:opacity .2s,transform .2s}
-    .widget-panel.closed{opacity:0;transform:scale(.92) translateY(10px);pointer-events:none}
-    .widget-avatar{width:48px;height:48px;object-fit:contain;background:#1b1a31;border-radius:50%;border:1px solid rgba(216,182,106,.45)}
-    .section-kicker{letter-spacing:.25em;color:var(--gold);font-size:.68rem;font-weight:800;text-transform:uppercase}
-    .text-gradient{background:linear-gradient(100deg,#fff 10%,#c7b9ff 55%,#e7c97d);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .app-frame{width:100%;height:920px;border:0;border-radius:18px;background:#0b1020}
-    @media(max-width:768px){.hero-art{max-height:54vh}.coin-orbit{inset:0}.app-frame{height:1050px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    body{margin:0;min-height:100vh;color:#f4f0ff;background:radial-gradient(ellipse at 78% 8%,#33265b66,transparent 34%),radial-gradient(ellipse at 8% 80%,#18334b55,transparent 35%),var(--bg);font-family:Manrope,sans-serif}
+    .display{font-family:Cinzel,serif}
+    .glass{background:linear-gradient(145deg,#24213bdf,#111323ed);border:1px solid #dfbd7038;box-shadow:0 24px 80px #0007,inset 0 1px #ffffff0c;backdrop-filter:blur(18px)}
+    .gold{color:var(--gold)} .muted{color:var(--muted)}
+    .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),#b8a6ff,transparent)}
+    .starfield{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(1px 1px at 12% 20%,white 99%,transparent),radial-gradient(1px 1px at 76% 18%,#dfbd70 99%,transparent),radial-gradient(1px 1px at 46% 72%,#b8a6ff 99%,transparent),radial-gradient(1px 1px at 91% 83%,white 99%,transparent);background-size:330px 270px}
+    .coin{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 15px 35px #8c65d955)}
+    @keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}
+    .field{width:100%;background:#0c1020;border:1px solid #ffffff1b;border-radius:12px;padding:13px 15px;color:#f5f2ff;outline:none;transition:.2s}
+    .field:focus{border-color:#dfbd70a8;box-shadow:0 0 0 3px #dfbd7018}
+    .field::placeholder{color:#77758f}
+    .btn-primary{background:linear-gradient(110deg,#8068d8,#5745a9);border:1px solid #c4b2ff50;box-shadow:0 8px 28px #7256c344;transition:.2s}
+    .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.12)}
+    .btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .nav-item{border:1px solid transparent;color:#b7b2ce;transition:.2s}
+    .nav-item.active,.nav-item:hover{background:#b8a6ff16;border-color:#b8a6ff30;color:#f5efff}
+    .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #dfbd7070;background:#28213f}
+    .toast{opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <div class="stars"></div>
-  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#080910]/75 backdrop-blur-xl">
-    <nav class="mx-auto max-w-7xl px-5 md:px-8 h-[76px] flex items-center justify-between">
-      <a href="#home" class="font-display tracking-[.18em] text-sm md:text-base text-white">PROJECT <span class="text-[#d8b66a]">CIPHER</span></a>
-      <div class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase text-white/65">
-        <a class="hover:text-[#d8b66a] transition" href="#home">Overview</a><a class="hover:text-[#d8b66a] transition" href="#trickery">Trickery</a><a class="hover:text-[#d8b66a] transition" href="#protocol">Protocol</a><a class="hover:text-[#d8b66a] transition" href="#vault">Vault</a>
+  <div class="starfield"></div>
+  <header class="relative z-10 border-b border-white/10 bg-[#090914bb] backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
+      <a href="#" class="display tracking-[.2em] text-sm md:text-base">PROJECT <span class="gold">CIPHER</span></a>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-[10px] uppercase tracking-[.2em] muted">Mail of Mischief</span>
+        <div id="headerUser" class="hidden items-center gap-2 text-xs"><img id="headerAvatar" class="avatar" alt=""><span id="headerEmail" class="max-w-[170px] truncate muted"></span></div>
+        <button id="signOutBtn" class="hidden rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-widest hover:border-[#dfbd70]/70">Sign out</button>
       </div>
-      <a href="#vault" class="rounded-full border border-[#d8b66a]/60 px-4 py-2 text-[10px] md:text-xs tracking-widest uppercase text-[#e8ce91] hover:bg-[#d8b66a]/10 transition">Enter the Vault ↗</a>
-    </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="home" class="min-h-screen pt-28 md:pt-32 pb-16 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[.92fr_1.08fr] gap-8 items-center min-h-[78vh]">
-        <div class="relative z-10 order-2 lg:order-1">
-          <div class="flex items-center gap-3 mb-7"><span class="w-10 h-px bg-[#d8b66a]"></span><span class="section-kicker">Chrysos Heir of Trickery · Amphoreus</span></div>
-          <p class="text-xs tracking-[.35em] text-[#a99be4] mb-4 uppercase">A little mischief. A lot of mystery.</p>
-          <h1 class="font-display text-5xl sm:text-6xl xl:text-7xl leading-[1.08] font-bold"><span class="text-gradient">CIPHER</span><span class="block text-white/90 text-3xl sm:text-4xl xl:text-5xl mt-3">THE ART OF<br>HIDDEN TRUTH.</span></h1>
-          <p class="max-w-xl mt-7 text-sm md:text-base leading-8 text-[#b7b7ca]">Di balik setiap pesan, ada rahasia yang menunggu untuk ditemukan. Kirim pesan dan artefak melalui brankas digital bertema trikery—dengan enkripsi, pemeriksaan integritas, dan identitas samaran.</p>
-          <div class="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#vault" class="rounded-full bg-gradient-to-r from-[#8068db] to-[#5142a1] px-7 py-4 text-xs font-extrabold tracking-[.16em] uppercase shadow-[0_0_32px_rgba(118,96,216,.28)] hover:brightness-110 transition">Open the Vault <span class="ml-2">↗</span></a>
-            <a href="#protocol" class="rounded-full border border-white/15 px-7 py-4 text-xs font-bold tracking-[.16em] uppercase text-white/75 hover:border-[#d8b66a]/60 transition">Explore Protocol</a>
-          </div>
-          <div class="grid grid-cols-3 gap-3 mt-12 max-w-xl">
-            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#e7c97d]">AES-256</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">Message Seal</div></div>
-            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#b7a4ff]">SHA-256</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">File Integrity</div></div>
-            <div class="glass rounded-xl p-4"><div class="text-xl md:text-2xl font-display text-[#77d8ed]">VEIL</div><div class="text-[9px] md:text-[10px] text-white/45 tracking-widest uppercase mt-2">Sender Alias</div></div>
-          </div>
-        </div>
-        <div class="relative order-1 lg:order-2 min-h-[420px] md:min-h-[610px] flex items-center justify-center">
-          <div class="absolute w-[75%] aspect-square rounded-full bg-[#6c4bc3]/15 blur-[85px]"></div>
-          <div class="coin-orbit"></div><div class="absolute inset-[15%] rounded-full border border-dashed border-[#b7a4ff]/20 rotate-12"></div>
-          <img src="assets/images/cipher-art.png" alt="Cipher — Chrysos Heir of Trickery" class="hero-art relative z-10 max-h-[70vh] w-auto max-w-full object-contain" fetchpriority="high">
-          <div class="absolute bottom-5 right-0 md:right-8 z-20 glass rounded-xl px-5 py-3"><div class="section-kicker mb-1">The Trickster</div><div class="font-display text-lg text-white">CIPHER <span class="text-[#d8b66a]">✦</span></div><div class="text-[10px] text-white/45 tracking-widest uppercase">Quantum · Nihility</div></div>
-        </div>
+  <main class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-14">
+    <section class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 items-center mb-12">
+      <div class="order-2 lg:order-1">
+        <p class="text-[10px] uppercase tracking-[.32em] gold mb-4">Chrysos Heir of Trickery · Amphoreus</p>
+        <h1 class="display text-4xl sm:text-5xl xl:text-6xl leading-tight">A message,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#c7b9ff] to-[#dfbd70]">beautifully sent.</span></h1>
+        <p class="mt-5 max-w-xl text-sm leading-7 muted">Sebuah cara sederhana untuk mengirim pesan melalui Gmail, dibalut dunia penuh trik dan misteri milik Cipher. Hubungkan akun Google-mu, tulis pesan, lalu kirim.</p>
+        <div class="mt-7 flex items-center gap-3 text-xs muted"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span> Gmail API · Google OAuth · HTTPS</div>
       </div>
-      <div class="absolute bottom-0 left-0 right-0 gold-line opacity-50"></div>
-    </section>
-
-    <section id="trickery" class="section-anchor py-24 md:py-28">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-12 items-center">
-          <div><p class="section-kicker mb-4">The Chrysos Heir</p><h2 class="font-display text-3xl md:text-5xl leading-tight">A clever hand<br><span class="text-gradient">hides the truth.</span></h2><p class="mt-6 text-sm leading-8 text-white/55 max-w-lg">Terinspirasi dari Cipher dan tema pencurian bayangan di Amphoreus, Project Cipher mengubah konsep “trickery” menjadi pengalaman komunikasi digital: pesan disegel, file diperiksa, dan pengirim dapat menggunakan alias.</p>
-            <button id="coinBtn" class="coin-button mt-8 inline-flex items-center gap-3 rounded-full border border-[#d8b66a]/60 bg-[#d8b66a]/10 px-6 py-3 text-xs font-bold tracking-widest uppercase text-[#f0d99f]">🪙 Flip a Coin <img src="assets/images/cipher-emot.png" alt=""></button>
-            <p id="coinQuote" class="mt-4 text-xs italic text-[#b7a4ff] min-h-5">“Every secret has its price.”</p>
-          </div>
-          <div class="relative glass rounded-3xl p-7 md:p-10 mt-8 lg:mt-0">
-            <img src="assets/images/cipher-emot.png" alt="Cipher emot mengintip" class="emot-peek">
-            <div class="flex items-center justify-between gap-4"><div><p class="section-kicker mb-2">Character File / 001</p><h3 class="font-display text-2xl md:text-3xl">Cipher</h3></div><span class="rounded-full border border-[#d8b66a]/40 px-3 py-1 text-[10px] tracking-widest text-[#e7c97d]">AMPHOREUS</span></div>
-            <div class="gold-line my-6 opacity-60"></div>
-            <div class="grid grid-cols-2 gap-y-6 gap-x-4 text-sm"><div><p class="text-[10px] uppercase tracking-widest text-white/35">Path</p><p class="mt-1 text-[#c5b8ff]">Nihility</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Combat Type</p><p class="mt-1 text-[#77d8ed]">Quantum</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Title</p><p class="mt-1">Chrysos Heir of Trickery</p></div><div><p class="text-[10px] uppercase tracking-widest text-white/35">Signature Motif</p><p class="mt-1 text-[#e7c97d]">Zagreus’ Coin</p></div></div>
-            <p class="mt-7 text-xs leading-6 text-white/45">Fan-made project interface. Honkai: Star Rail and Cipher belong to their respective rights holders.</p>
-          </div>
-        </div>
+      <div class="relative order-1 lg:order-2 flex justify-center items-center min-h-[230px]">
+        <div class="absolute w-64 h-64 rounded-full bg-violet-500/20 blur-[80px]"></div>
+        <div class="absolute w-72 h-44 rounded-[50%] border border-[#dfbd7040] rotate-[-18deg]"></div>
+        <img src="assets/images/cipher-art.png" alt="Cipher — Chrysos Heir of Trickery" class="coin relative z-10 max-h-[300px] w-auto max-w-full object-contain">
       </div>
     </section>
 
-    <section id="protocol" class="section-anchor py-24 bg-gradient-to-b from-transparent via-[#17152b]/45 to-transparent">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14"><p class="section-kicker mb-4">The hidden mechanism</p><h2 class="font-display text-3xl md:text-5xl">Trickery meets <span class="text-gradient">cryptography.</span></h2><p class="mt-5 text-sm leading-7 text-white/50">Fitur yang sudah dibangun dalam aplikasi CIFERA // VAULT.</p></div>
-        <div class="grid md:grid-cols-3 gap-5">
-          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#e7c97d] mb-6">✧</div><p class="section-kicker mb-2">01 / Message Seal</p><h3 class="font-display text-xl">AES-256-GCM</h3><p class="mt-4 text-sm leading-7 text-white/50">Menyegel pesan dan payload dengan enkripsi terautentikasi untuk membantu menjaga kerahasiaan serta mendeteksi perubahan data.</p></article>
-          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#b7a4ff] mb-6">◇</div><p class="section-kicker mb-2">02 / Golden Fleece</p><h3 class="font-display text-xl">SHA-256 Integrity</h3><p class="mt-4 text-sm leading-7 text-white/50">File dilengkapi checksum SHA-256 agar penerima dapat memeriksa apakah konten berubah setelah dikirim.</p></article>
-          <article class="ability-card glass rounded-2xl p-7"><div class="text-3xl text-[#77d8ed] mb-6">☾</div><p class="section-kicker mb-2">03 / Veil of Zagreus</p><h3 class="font-display text-xl">Sender Alias</h3><p class="mt-4 text-sm leading-7 text-white/50">Mode anonim menyamarkan nama pengirim di dalam tampilan aplikasi. Ini bukan anonimitas jaringan dan tidak menyembunyikan alamat IP.</p></article>
+    <section class="grid lg:grid-cols-[250px_1fr] gap-5 items-start">
+      <aside class="glass rounded-2xl p-4">
+        <div class="flex items-center gap-3 px-2 py-3">
+          <img src="assets/images/cipher-emot.png" alt="Cipher" class="w-12 h-12 object-contain">
+          <div><p class="display text-sm">Cipher's Desk</p><p class="text-[10px] gold tracking-widest uppercase mt-1">Personal mail relay</p></div>
         </div>
-      </div>
-    </section>
+        <div class="gold-line my-3 opacity-60"></div>
+        <button class="nav-item active w-full text-left rounded-xl px-4 py-3 text-sm flex items-center gap-3" type="button"><span class="text-lg">✉</span> Compose message</button>
+        <div class="mt-5 rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-4">
+          <p class="text-[10px] uppercase tracking-[.2em] gold">A little reminder</p>
+          <p class="text-xs leading-6 muted mt-2">Email dikirim langsung dari akun Gmail yang kamu hubungkan. Cipher tidak menyimpan password atau token aksesmu.</p>
+        </div>
+        <p class="text-[9px] leading-5 muted mt-5 px-2">Fan-made academic project. Honkai: Star Rail and Cipher belong to their respective rights holders.</p>
+      </aside>
 
-    <section id="vault" class="section-anchor py-24">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"><div><p class="section-kicker mb-3">CIFERA // VAULT</p><h2 class="font-display text-3xl md:text-5xl">Enter the <span class="text-gradient">secret room.</span></h2><p class="mt-4 text-sm text-white/50 max-w-xl">Aplikasi UAS yang sebelumnya sudah kamu buat tetap dipertahankan dan ditampilkan sebagai bagian dari website ini.</p></div><a href="vault.html" target="_blank" rel="noopener" class="text-xs tracking-widest uppercase text-[#e7c97d] border-b border-[#d8b66a]/50 pb-2 self-start md:self-auto">Open separately ↗</a></div>
-        <div class="glass rounded-2xl p-2 md:p-3"><iframe class="app-frame rounded-xl" src="vault.html" title="CIFERA Vault encrypted chat application" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
-        <p class="mt-4 text-[11px] text-white/35">Jika aplikasi di dalam bingkai tidak tampil, gunakan tautan “Open separately”. Aplikasi lama tetap berada di file vault.html agar fungsi aslinya tidak hilang.</p>
-      </div>
+      <section class="glass rounded-2xl overflow-hidden">
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-4">
+          <div><p class="text-[10px] uppercase tracking-[.25em] gold">01 / New transmission</p><h2 class="display text-xl mt-1">Compose</h2></div>
+          <span class="text-[10px] rounded-full border border-[#dfbd7045] px-3 py-1 gold">GMAIL RELAY</span>
+        </div>
+
+        <div id="loginPanel" class="p-6 md:p-9">
+          <div class="max-w-lg mx-auto text-center py-8">
+            <img src="assets/images/cipher-emot.png" alt="" class="w-24 h-24 object-contain mx-auto mb-4">
+            <h3 class="display text-2xl">Connect your Gmail</h3>
+            <p class="text-sm leading-7 muted mt-3">Login dan berikan izin pengiriman email. Kamu akan diarahkan ke halaman resmi Google untuk memilih akun dan menyetujui akses.</p>
+            <button id="connectBtn" class="btn-primary rounded-full px-7 py-3.5 mt-7 text-xs font-extrabold tracking-widest uppercase">Connect with Google</button>
+            <p class="text-[10px] muted mt-5">Izin yang diminta hanya untuk mengirim email (gmail.send) serta membaca profil dasar akun.</p>
+          </div>
+        </div>
+
+        <form id="composeForm" class="hidden p-6 md:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-3">
+            <div class="flex items-center gap-3 min-w-0"><img id="profileAvatar" class="avatar" alt=""><div class="min-w-0"><p class="text-[10px] uppercase tracking-widest muted">Sending as</p><p id="profileEmail" class="text-sm truncate"></p></div></div>
+            <span class="text-[10px] text-emerald-300 border border-emerald-400/20 rounded-full px-3 py-1">Connected</span>
+          </div>
+          <div><label for="to" class="block text-xs mb-2 muted">To</label><input id="to" class="field" type="email" placeholder="recipient@gmail.com" required autocomplete="email"></div>
+          <div><label for="subject" class="block text-xs mb-2 muted">Subject</label><input id="subject" class="field" type="text" placeholder="Subject of your message" required maxlength="200"></div>
+          <div><label for="body" class="block text-xs mb-2 muted">Message</label><textarea id="body" class="field min-h-[220px] resize-y leading-7" placeholder="Write your message here..." required maxlength="20000"></textarea></div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p class="text-[10px] muted">Pesan akan dikirim melalui Gmail akun yang terhubung.</p>
+            <button id="sendBtn" class="btn-primary rounded-full px-8 py-3.5 text-xs font-extrabold tracking-widest uppercase" type="submit">Send message ↗</button>
+          </div>
+        </form>
+
+        <div id="resultPanel" class="hidden mx-6 md:mx-8 mb-7 rounded-xl border p-4 text-sm" role="status" aria-live="polite"></div>
+      </section>
     </section>
+    <footer class="text-center mt-10 text-[10px] tracking-widest uppercase muted">© Project Cipher · Crafted under the veil of Zagreus ✦</footer>
   </main>
 
-  <footer class="border-t border-white/10 py-9"><div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row justify-between gap-4 text-[10px] tracking-widest uppercase text-white/35"><span>© Project Cipher · Fan-made academic project</span><span>Crafted under the veil of Zagreus ✦</span></div></footer>
-
-  <div class="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
-    <div id="cipherWidget" class="widget-panel closed glass rounded-2xl w-[min(330px,calc(100vw-40px))] overflow-hidden shadow-2xl">
-      <div class="flex items-center gap-3 p-4 border-b border-white/10 bg-[#211b3b]/70"><img src="assets/images/cipher-emot.png" class="widget-avatar" alt="Cipher avatar"><div class="flex-1"><p class="font-display text-sm">Cipher</p><p class="text-[10px] text-[#d8b66a] tracking-widest uppercase">Trickery Support</p></div><button id="widgetClose" aria-label="Tutup dialog" class="text-white/50 hover:text-white">✕</button></div>
-      <div class="p-4"><p class="text-sm leading-6 text-white/75">Psst... pesan rahasiamu aman di dalam Vault. Mau mencoba mengirim sesuatu?</p><a href="#vault" class="mt-4 inline-flex rounded-full bg-[#6d59c4] px-4 py-2 text-[10px] tracking-widest uppercase font-bold">Take me there ↗</a></div>
-    </div>
-    <button id="widgetToggle" aria-label="Buka dialog Cipher" class="glass rounded-full p-2 flex items-center gap-2 hover:border-[#d8b66a]/70 transition"><img src="assets/images/cipher-emot.png" class="w-12 h-12 object-contain" alt=""><span class="pr-3 text-[10px] tracking-widest uppercase text-[#e7c97d]">Ask Cipher</span></button>
-  </div>
+  <div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass rounded-xl px-5 py-3 text-xs shadow-xl" role="status" aria-live="polite"></div>
 
   <script>
-    const coinQuotes = ["Every secret has its price.","Heads, tails... either way, I win.","A little trick can change everything.","Keep your eyes on the coin."];
-    document.getElementById('coinBtn').addEventListener('click',()=>{
-      const q=coinQuotes[Math.floor(Math.random()*coinQuotes.length)];
-      document.getElementById('coinQuote').textContent='“'+q+'”';
+    // Isi dengan OAuth 2.0 Client ID bertipe Web application dari Google Cloud Console.
+    const GOOGLE_CLIENT_ID = "PASTE_YOUR_GOOGLE_CLIENT_ID_HERE";
+    const GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
+    let tokenClient = null;
+    let accessToken = null;
+    let signedInUser = null;
+
+    const $ = (id) => document.getElementById(id);
+    const loginPanel = $("loginPanel");
+    const composeForm = $("composeForm");
+    const resultPanel = $("resultPanel");
+    const connectBtn = $("connectBtn");
+    const sendBtn = $("sendBtn");
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 3800);
+    }
+
+    function showResult(message, success) {
+      resultPanel.textContent = message;
+      resultPanel.className = "mx-6 md:mx-8 mb-7 rounded-xl border p-4 text-sm " +
+        (success ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-rose-400/30 bg-rose-400/10 text-rose-200");
+      resultPanel.classList.remove("hidden");
+    }
+
+    function setConnected(user) {
+      signedInUser = user;
+      loginPanel.classList.add("hidden");
+      composeForm.classList.remove("hidden");
+      $("profileEmail").textContent = user.email || "Google account";
+      $("headerEmail").textContent = user.email || "";
+      if (user.picture) {
+        $("profileAvatar").src = user.picture;
+        $("headerAvatar").src = user.picture;
+      }
+      $("headerUser").classList.remove("hidden");
+      $("headerUser").classList.add("flex");
+      $("signOutBtn").classList.remove("hidden");
+      showToast("Gmail connected. Ready to compose!");
+    }
+
+    function setDisconnected() {
+      accessToken = null;
+      signedInUser = null;
+      loginPanel.classList.remove("hidden");
+      composeForm.classList.add("hidden");
+      $("headerUser").classList.add("hidden");
+      $("headerUser").classList.remove("flex");
+      $("signOutBtn").classList.add("hidden");
+      resultPanel.classList.add("hidden");
+      $("to").value = "";
+      $("subject").value = "";
+      $("body").value = "";
+    }
+
+    async function loadGoogleProfile(token) {
+      const response = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: "Bearer " + token }
+      });
+      if (!response.ok) throw new Error("Tidak dapat membaca profil Google. Coba login kembali.");
+      return response.json();
+    }
+
+    function connectGoogle() {
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.includes("PASTE_YOUR")) {
+        showResult("OAuth Client ID belum dipasang. Ikuti petunjuk konfigurasi di README repository, lalu isi GOOGLE_CLIENT_ID di index.html.", false);
+        return;
+      }
+      if (!window.google?.accounts?.oauth2) {
+        showResult("Layanan Google belum siap dimuat. Periksa koneksi internet, lalu muat ulang halaman.", false);
+        return;
+      }
+      tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email profile " + GMAIL_SEND_SCOPE,
+        callback: async (response) => {
+          if (response.error || !response.access_token) {
+            showResult("Login atau izin Gmail dibatalkan. Silakan coba lagi.", false);
+            return;
+          }
+          accessToken = response.access_token;
+          try {
+            const profile = await loadGoogleProfile(accessToken);
+            setConnected(profile);
+          } catch (error) {
+            accessToken = null;
+            showResult(error.message || "Gagal menghubungkan akun Google.", false);
+          }
+        },
+        error_callback: (error) => showResult("Google OAuth gagal: " + (error.message || error.type || "unknown error"), false)
+      });
+      tokenClient.requestAccessToken({ prompt: "select_account" });
+    }
+
+    function encodeBase64Url(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach(byte => binary += String.fromCharCode(byte));
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    async function sendEmail(event) {
+      event.preventDefault();
+      if (!accessToken) {
+        showResult("Sesi Gmail tidak ditemukan. Hubungkan kembali akun Google-mu.", false);
+        return;
+      }
+      const to = $("to").value.trim();
+      const subject = $("subject").value.trim();
+      const body = $("body").value.trim();
+      if (!to || !subject || !body) {
+        showResult("Lengkapi alamat penerima, subjek, dan isi pesan terlebih dahulu.", false);
+        return;
+      }
+
+      const emailLines = [
+        "To: " + to,
+        "Subject: =?UTF-8?B?" + btoa(unescape(encodeURIComponent(subject))) + "?=",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8",
+        "Content-Transfer-Encoding: 8bit",
+        "",
+        body
+      ];
+      const raw = encodeBase64Url(emailLines.join("\r\n"));
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+      resultPanel.classList.add("hidden");
+      try {
+        const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + accessToken,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ raw })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 401) {
+            accessToken = null;
+            throw new Error("Sesi akses Gmail telah berakhir. Tekan Sign out lalu hubungkan akun kembali.");
+          }
+          throw new Error(data.error?.message || "Gmail gagal mengirim pesan. Periksa alamat penerima dan izin akun.");
+        }
+        showResult("Pesan berhasil dikirim ke " + to + ". Kamu dapat memeriksanya di folder Sent pada Gmail.", true);
+        $("to").value = "";
+        $("subject").value = "";
+        $("body").value = "";
+      } catch (error) {
+        showResult(error.message || "Terjadi kesalahan saat mengirim email.", false);
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send message ↗";
+      }
+    }
+
+    connectBtn.addEventListener("click", connectGoogle);
+    composeForm.addEventListener("submit", sendEmail);
+    $("signOutBtn").addEventListener("click", () => {
+      if (accessToken && window.google?.accounts?.oauth2) {
+        window.google.accounts.oauth2.revoke(accessToken, () => {});
+      }
+      setDisconnected();
+      showToast("Akun Gmail telah diputus dari sesi ini.");
     });
-    const widget=document.getElementById('cipherWidget');
-    document.getElementById('widgetToggle').addEventListener('click',()=>widget.classList.toggle('closed'));
-    document.getElementById('widgetClose').addEventListener('click',()=>widget.classList.add('closed'));
   </script>
 </body>
 </html>
