@@ -1,136 +1,84 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090914">
-  <meta name="description" content="Project Cipher — tulis pesan dan lanjutkan pengiriman melalui Gmail.">
-  <title>PROJECT CIPHER — Mail of Mischief</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#090914;--gold:#dfbd70;--lilac:#b8a6ff;--muted:#aaa8c0}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;color:#f4f0ff;background:radial-gradient(ellipse at 78% 8%,#33265b66,transparent 34%),radial-gradient(ellipse at 8% 80%,#18334b55,transparent 35%),var(--bg);font-family:Manrope,sans-serif}
-    .display{font-family:Cinzel,serif}
-    .glass{background:linear-gradient(145deg,#24213bdf,#111323ed);border:1px solid #dfbd7038;box-shadow:0 24px 80px #0007,inset 0 1px #ffffff0c;backdrop-filter:blur(18px)}
-    .gold{color:var(--gold)} .muted{color:var(--muted)}
-    .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),#b8a6ff,transparent)}
-    .starfield{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(1px 1px at 12% 20%,white 99%,transparent),radial-gradient(1px 1px at 76% 18%,#dfbd70 99%,transparent),radial-gradient(1px 1px at 46% 72%,#b8a6ff 99%,transparent),radial-gradient(1px 1px at 91% 83%,white 99%,transparent);background-size:330px 270px}
-    .coin{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 15px 35px #8c65d955)}
-    @keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}
-    .field{width:100%;background:#0c1020;border:1px solid #ffffff1b;border-radius:12px;padding:13px 15px;color:#f5f2ff;outline:none;transition:.2s}
-    .field:focus{border-color:#dfbd70a8;box-shadow:0 0 0 3px #dfbd7018}
-    .field::placeholder{color:#77758f}
-    .btn-primary{background:linear-gradient(110deg,#8068d8,#5745a9);border:1px solid #c4b2ff50;box-shadow:0 8px 28px #7256c344;transition:.2s}
-    .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.12)}
-    .btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
-    .toast{opacity:0;transform:translate(-50%,8px);transition:.25s;pointer-events:none}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914">
+<meta name="description" content="CIPHER — enkripsi pesan dan file dengan AES-256-GCM.">
+<title>PROJECT CIPHER — Secure Communication</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#dfbd70;--muted:#aaa8c0}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f4f0ff;background:radial-gradient(ellipse at 78% 8%,#33265b66,transparent 34%),radial-gradient(ellipse at 8% 80%,#18334b55,transparent 35%),#090914;font-family:Manrope,sans-serif}.display{font-family:Cinzel,serif}.glass{background:linear-gradient(145deg,#24213bdf,#111323ed);border:1px solid #dfbd7038;box-shadow:0 24px 80px #0007,inset 0 1px #ffffff0c;backdrop-filter:blur(18px)}.gold{color:var(--gold)}.muted{color:var(--muted)}.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),#b8a6ff,transparent)}.starfield{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(1px 1px at 12% 20%,white 99%,transparent),radial-gradient(1px 1px at 76% 18%,#dfbd70 99%,transparent),radial-gradient(1px 1px at 46% 72%,#b8a6ff 99%,transparent);background-size:330px 270px}.coin{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 15px 35px #8c65d955)}@keyframes float{50%{transform:translateY(-10px)}}.field{width:100%;background:#0c1020;border:1px solid #ffffff1b;border-radius:12px;padding:12px 14px;color:#f5f2ff;outline:none;transition:.2s}.field:focus{border-color:#dfbd70a8;box-shadow:0 0 0 3px #dfbd7018}.field::placeholder{color:#77758f}.btn{border:1px solid #c4b2ff50;background:linear-gradient(110deg,#8068d8,#5745a9);box-shadow:0 8px 28px #7256c344;transition:.2s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.tab{border:1px solid #ffffff18;color:#aaa8c0}.tab.active{background:#b8a6ff18;border-color:#b8a6ff66;color:#fff}.panel{display:none}.panel.active{display:block}.status{min-height:24px;font-size:12px}.toast{opacity:0;transform:translate(-50%,8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.drop{border:1px dashed #b8a6ff66;background:#0b0d1a88}.drop:focus-within{border-color:#dfbd70}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="starfield"></div>
-  <header class="relative z-10 border-b border-white/10 bg-[#090914bb] backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
-      <a href="#" class="display tracking-[.2em] text-sm md:text-base">PROJECT <span class="gold">CIPHER</span></a>
-      <span class="hidden sm:inline text-[10px] uppercase tracking-[.2em] muted">Mail of Mischief</span>
-    </div>
-  </header>
-
-  <main class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-14">
-    <section class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 items-center mb-12">
-      <div class="order-2 lg:order-1">
-        <p class="text-[10px] uppercase tracking-[.32em] gold mb-4">Chrysos Heir of Trickery · Amphoreus</p>
-        <h1 class="display text-4xl sm:text-5xl xl:text-6xl leading-tight">A message,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#c7b9ff] to-[#dfbd70]">beautifully sent.</span></h1>
-        <p class="mt-5 max-w-xl text-sm leading-7 muted">Tulis pesan di sini, lalu buka Gmail untuk mengirimkannya. Sederhana, tanpa login Google di website ini, tanpa Google Cloud Console, dan tanpa server tambahan.</p>
-        <div class="mt-7 flex items-center gap-3 text-xs muted"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span> Gmail Compose Link · No API key · No backend</div>
-      </div>
-      <div class="relative order-1 lg:order-2 flex justify-center items-center min-h-[230px]">
-        <div class="absolute w-64 h-64 rounded-full bg-violet-500/20 blur-[80px]"></div>
-        <div class="absolute w-72 h-44 rounded-[50%] border border-[#dfbd7040] rotate-[-18deg]"></div>
-        <img src="assets/images/cipher-art.png?v=20261209-1" alt="Cipher — Chrysos Heir of Trickery" class="coin relative z-10 max-h-[300px] w-auto max-w-full object-contain">
-      </div>
-    </section>
-
-    <section class="grid lg:grid-cols-[250px_1fr] gap-5 items-start">
-      <aside class="glass rounded-2xl p-4">
-        <div class="flex items-center gap-3 px-2 py-3">
-          <img src="assets/images/cipher-emot.png" alt="Cipher" class="w-12 h-12 object-contain">
-          <div><p class="display text-sm">Cipher's Desk</p><p class="text-[10px] gold tracking-widest uppercase mt-1">Your personal mail desk</p></div>
-        </div>
-        <div class="gold-line my-3 opacity-60"></div>
-        <div class="w-full rounded-xl bg-[#b8a6ff16] border border-[#b8a6ff30] text-sm px-4 py-3 flex items-center gap-3"><span class="text-lg">✉</span> Compose message</div>
-        <div class="mt-5 rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-4">
-          <p class="text-[10px] uppercase tracking-[.2em] gold">How it works</p>
-          <p class="text-xs leading-6 muted mt-2">Project Cipher hanya menyiapkan email. Pengiriman dilakukan di Gmail setelah kamu menekan tombol Send di sana.</p>
-        </div>
-        <p class="text-[9px] leading-5 muted mt-5 px-2">Fan-made academic project. Honkai: Star Rail and Cipher belong to their respective rights holders.</p>
-      </aside>
-
-      <section class="glass rounded-2xl overflow-hidden">
-        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-4">
-          <div><p class="text-[10px] uppercase tracking-[.25em] gold">01 / New transmission</p><h2 class="display text-xl mt-1">Compose</h2></div>
-          <span class="text-[10px] rounded-full border border-[#dfbd7045] px-3 py-1 gold">GMAIL COMPOSE</span>
-        </div>
-        <form id="composeForm" class="p-6 md:p-8 space-y-5">
-          <div class="rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-4">
-            <p class="text-xs font-bold">Tidak perlu menghubungkan akun di website</p>
-            <p class="text-xs leading-6 muted mt-1">Kamu akan diarahkan ke Gmail. Pastikan sudah login ke akun Gmail milikmu di browser.</p>
-          </div>
-          <div><label for="to" class="block text-xs mb-2 muted">To · Alamat Gmail penerima</label><input id="to" class="field" type="email" placeholder="recipient@gmail.com" required autocomplete="email" maxlength="254"></div>
-          <div><label for="subject" class="block text-xs mb-2 muted">Subject · Subjek</label><input id="subject" class="field" type="text" placeholder="Subject of your message" required maxlength="200"></div>
-          <div><label for="body" class="block text-xs mb-2 muted">Message · Isi pesan</label><textarea id="body" class="field min-h-[220px] resize-y leading-7" placeholder="Write your message here..." required maxlength="20000"></textarea></div>
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p class="text-[10px] muted max-w-sm">Setelah Gmail terbuka, periksa kembali pesanmu lalu tekan Send untuk mengirim.</p>
-            <button id="sendBtn" class="btn-primary rounded-full px-8 py-3.5 text-xs font-extrabold tracking-widest uppercase" type="submit">Open Gmail ↗</button>
-          </div>
-        </form>
-        <div class="mx-6 md:mx-8 mb-7 rounded-xl border border-[#dfbd7040] bg-[#dfbd700d] p-4 text-xs leading-6 muted" role="note">
-          <strong class="text-[#dfbd70]">Catatan:</strong> Website ini tidak mengirim email secara otomatis. Website membuka halaman tulis email Gmail dengan penerima, subjek, dan pesan yang sudah diisi. Kamu tetap perlu menekan tombol <strong class="text-white">Send</strong> di Gmail.
-        </div>
-      </section>
-    </section>
-    <footer class="text-center mt-10 text-[10px] tracking-widest uppercase muted">© Project Cipher · Crafted under the veil of Zagreus ✦</footer>
-  </main>
-
-  <div id="toast" class="toast fixed bottom-5 left-1/2 z-50 glass rounded-xl px-5 py-3 text-xs shadow-xl" role="status" aria-live="polite"></div>
-  <script>
-    const form = document.getElementById("composeForm");
-    const sendBtn = document.getElementById("sendBtn");
-    const toast = document.getElementById("toast");
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      window.setTimeout(() => toast.classList.remove("show"), 4000);
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-
-      const recipient = document.getElementById("to").value.trim();
-      const subject = document.getElementById("subject").value.trim();
-      const message = document.getElementById("body").value;
-
-      // Parameter URL di-encode agar spasi, baris baru, dan karakter khusus tetap terbaca.
-      const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
-        + "&to=" + encodeURIComponent(recipient)
-        + "&su=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(message);
-
-      // Buka tab secara langsung dari interaksi pengguna agar tidak diblokir popup blocker.
-      const gmailWindow = window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      if (!gmailWindow) {
-        showToast("Popup diblokir browser. Izinkan popup atau buka Gmail secara manual.");
-        return;
-      }
-      showToast("Gmail dibuka. Periksa pesanmu lalu tekan Send di Gmail.");
-    });
-  </script>
-</body>
-</html>
+<div class="starfield"></div>
+<header class="relative z-10 border-b border-white/10 bg-[#090914bb] backdrop-blur-xl"><div class="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between"><a href="#" class="display tracking-[.2em] text-sm md:text-base">PROJECT <span class="gold">CIPHER</span></a><span class="hidden sm:block text-[10px] uppercase tracking-[.2em] muted">Secure Communication</span></div></header>
+<main class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 py-8 lg:py-12">
+<section class="grid lg:grid-cols-[1fr_280px] gap-8 items-center mb-8">
+<div><p class="text-[10px] uppercase tracking-[.32em] gold mb-3">Chrysos Heir of Trickery · Amphoreus</p><h1 class="display text-4xl sm:text-5xl leading-tight">Your secrets,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#c7b9ff] to-[#dfbd70]">behind the cipher.</span></h1><p class="mt-4 max-w-2xl text-sm leading-7 muted">Enkripsi pesan dan file langsung di browser. Data asli tidak dikirim ke server oleh aplikasi ini. Bagikan hasil enkripsi kepada penerima, lalu gunakan password yang sama untuk membukanya.</p><div class="mt-5 flex flex-wrap gap-2 text-[10px]"><span class="rounded-full border border-emerald-400/30 text-emerald-300 px-3 py-1">AES-256-GCM</span><span class="rounded-full border border-violet-300/30 text-violet-200 px-3 py-1">PBKDF2 · SHA-256</span><span class="rounded-full border border-[#dfbd70]/30 gold px-3 py-1">Browser-side</span></div></div>
+<div class="flex justify-center items-center relative min-h-[150px]"><div class="absolute w-44 h-44 rounded-full bg-violet-500/20 blur-[65px]"></div><img src="assets/images/cipher-art.png?v=20261209-1" alt="Cipher — Honkai Star Rail" class="coin relative z-10 max-h-[210px] max-w-full object-contain"></div>
+</section>
+<section class="grid lg:grid-cols-[230px_1fr] gap-5 items-start">
+<aside class="glass rounded-2xl p-4"><div class="flex items-center gap-3 px-2 py-2"><img src="assets/images/cipher-emot.png" alt="" class="w-12 h-12 object-contain"><div><p class="display text-sm">Cipher's Desk</p><p class="text-[10px] gold tracking-widest uppercase mt-1">Private workspace</p></div></div><div class="gold-line my-3 opacity-60"></div><div class="rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-4"><p class="text-[10px] uppercase tracking-[.2em] gold">Anonymous Sender ID</p><p id="senderId" class="font-mono text-sm mt-2 break-all">Generating…</p><p class="text-[10px] muted mt-2 leading-5">ID acak untuk label demonstrasi. Tidak memuat nama atau alamat email.</p></div><div class="mt-4 rounded-xl bg-[#0b0d1a]/70 border border-white/5 p-4"><p class="text-[10px] uppercase tracking-[.2em] gold">Security notes</p><ul class="text-[10px] leading-5 muted mt-2 list-disc pl-4 space-y-1"><li>Password tidak disimpan.</li><li>Enkripsi berjalan di browser.</li><li>Bagikan password lewat jalur terpisah.</li></ul></div><p class="text-[9px] leading-5 muted mt-5 px-2">Fan-made academic project. Honkai: Star Rail and Cipher belong to their respective rights holders.</p></aside>
+<div class="glass rounded-2xl overflow-hidden">
+<div class="px-5 md:px-7 py-5 border-b border-white/10"><p class="text-[10px] uppercase tracking-[.25em] gold">01 / Secure transmission</p><h2 class="display text-xl mt-1">Encryption Workspace</h2></div>
+<div class="p-5 md:p-7">
+<div class="flex flex-wrap gap-2 mb-6" role="tablist"><button class="tab active rounded-full px-4 py-2 text-xs" data-tab="message" type="button">✉ Encrypt Message</button><button class="tab rounded-full px-4 py-2 text-xs" data-tab="file" type="button">▣ Encrypt File</button><button class="tab rounded-full px-4 py-2 text-xs" data-tab="decrypt" type="button">⌑ Decrypt</button></div>
+<section id="message" class="panel active space-y-4">
+<div><label for="plainMessage" class="block text-xs muted mb-2">Pesan asli</label><textarea id="plainMessage" class="field min-h-[125px] leading-6" maxlength="20000" placeholder="Tulis pesan rahasia di sini..."></textarea></div>
+<div><label for="messagePassword" class="block text-xs muted mb-2">Password enkripsi (minimal 10 karakter)</label><input id="messagePassword" class="field" type="password" minlength="10" autocomplete="new-password" placeholder="Buat password kuat"></div>
+<button id="encryptMessage" class="btn rounded-full px-6 py-3 text-xs font-bold tracking-wider" type="button">ENCRYPT MESSAGE</button>
+<div id="messageResult" class="hidden space-y-2"><label for="cipherMessage" class="block text-xs gold">Ciphertext — bagikan teks ini kepada penerima</label><textarea id="cipherMessage" class="field min-h-[125px] font-mono text-[11px]" readonly></textarea><div class="flex flex-wrap gap-2"><button class="tab rounded-full px-4 py-2 text-xs" data-copy="cipherMessage" type="button">Copy ciphertext</button><button id="downloadMessage" class="tab rounded-full px-4 py-2 text-xs" type="button">Download .cipher</button></div></div>
+<p id="messageStatus" class="status muted" role="status" aria-live="polite"></p>
+</section>
+<section id="file" class="panel space-y-4">
+<div class="drop rounded-xl p-5"><label for="fileInput" class="block text-xs gold mb-2">Pilih file yang akan dienkripsi</label><input id="fileInput" type="file" class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-violet-500/20 file:px-4 file:py-2 file:text-violet-100"><p id="fileInfo" class="text-[10px] muted mt-3">Untuk demo, gunakan file berukuran kecil atau sedang (disarankan di bawah 20 MB).</p></div>
+<div><label for="filePassword" class="block text-xs muted mb-2">Password enkripsi (minimal 10 karakter)</label><input id="filePassword" class="field" type="password" minlength="10" autocomplete="new-password" placeholder="Buat password kuat"></div>
+<button id="encryptFile" class="btn rounded-full px-6 py-3 text-xs font-bold tracking-wider" type="button">ENCRYPT FILE</button><p id="fileStatus" class="status muted" role="status" aria-live="polite"></p>
+</section>
+<section id="decrypt" class="panel space-y-4">
+<div><label for="cipherInput" class="block text-xs muted mb-2">Ciphertext pesan (tempel teks .cipher di sini)</label><textarea id="cipherInput" class="field min-h-[110px] font-mono text-[11px]" placeholder="Tempel ciphertext atau isi file .cipher..."></textarea></div>
+<div><label for="decryptPassword" class="block text-xs muted mb-2">Password untuk dekripsi</label><input id="decryptPassword" class="field" type="password" autocomplete="current-password" placeholder="Masukkan password yang benar"></div>
+<div class="flex flex-wrap gap-2"><button id="decryptText" class="btn rounded-full px-6 py-3 text-xs font-bold tracking-wider" type="button">DECRYPT MESSAGE</button><label class="tab rounded-full px-4 py-3 text-xs cursor-pointer">Open .cipher file<input id="cipherFileInput" type="file" accept=".cipher,application/json" class="hidden"></label></div>
+<div id="decryptedResult" class="hidden space-y-3"><div class="rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-3"><p class="text-xs text-emerald-300 font-bold">✓ Authentication berhasil — data tidak berubah</p><p id="integrityDetail" class="text-[10px] muted mt-1"></p></div><div><label for="decryptedText" class="block text-xs gold mb-2">Hasil dekripsi</label><textarea id="decryptedText" class="field min-h-[120px]" readonly></textarea></div><button id="downloadDecrypted" class="tab rounded-full px-4 py-2 text-xs" type="button">Download recovered file</button></div>
+<p id="decryptStatus" class="status muted" role="status" aria-live="polite"></p>
+</section>
+</div>
+<div class="mx-5 md:mx-7 mb-6 rounded-xl border border-[#dfbd7040] bg-[#dfbd700d] p-4 text-[11px] leading-6 muted"><strong class="gold">Penting:</strong> AES-GCM mendeteksi perubahan pada ciphertext dan menolak dekripsi jika autentikasi gagal. SHA-256 dipakai untuk memeriksa isi file setelah dipulihkan. Aplikasi ini tidak mengirim file atau pesan ke server. Password harus dibagikan melalui saluran terpisah. Anonymous Sender ID hanya menyamarkan identitas di antarmuka aplikasi, bukan anonimitas jaringan atau bukti siapa pengirimnya.</div>
+</div>
+</section>
+<footer class="text-center mt-9 text-[10px] tracking-widest uppercase muted">© Project Cipher · Secrets stay behind the veil ✦</footer>
+</main>
+<div id="toast" class="toast fixed bottom-5 left-1/2 z-50 glass rounded-xl px-5 py-3 text-xs shadow-xl" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ITERATIONS=310000, MAGIC="CIPHER-UAS-V1";
+let recoveredFile=null;
+function randomId(){const b=crypto.getRandomValues(new Uint8Array(5));return "CIPHER-"+Array.from(b,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();}
+$("senderId").textContent=randomId();
+function status(id,msg,error=false){const el=$(id);el.textContent=msg;el.className="status "+(error?"text-rose-300":"text-emerald-300");}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3000);}
+function bytesToB64(bytes){let s="";const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(s);}
+function b64ToBytes(s){const raw=atob(s);const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
+async function deriveKey(password,salt){const enc=new TextEncoder();const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITERATIONS,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function digest(bytes){return bytesToB64(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)));}
+async function encryptPayload(payload,password,kind){if(password.length<10)throw new Error("Password harus memiliki minimal 10 karakter.");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await deriveKey(password,salt);const plain=new TextEncoder().encode(JSON.stringify(payload));const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode(MAGIC)},key,plain);return {format:MAGIC,version:1,kind,algorithm:"AES-256-GCM",kdf:"PBKDF2-SHA-256",iterations:ITERATIONS,salt:bytesToB64(salt),iv:bytesToB64(iv),ciphertext:bytesToB64(new Uint8Array(cipher))};}
+async function decryptEnvelope(envelope,password){if(!envelope||envelope.format!==MAGIC||envelope.version!==1)throw new Error("Format file tidak dikenali atau bukan file Project Cipher.");if(!["message","file"].includes(envelope.kind))throw new Error("Jenis data tidak valid.");const salt=b64ToBytes(envelope.salt),iv=b64ToBytes(envelope.iv),cipher=b64ToBytes(envelope.ciphertext);if(salt.length!==16||iv.length!==12)throw new Error("Metadata enkripsi tidak valid.");const key=await deriveKey(password,salt);const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode(MAGIC)},key,cipher);return JSON.parse(new TextDecoder().decode(plain));}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function parseEnvelope(text){let obj;try{obj=JSON.parse(text);}catch{throw new Error("Ciphertext bukan JSON .cipher yang valid.");}return obj;}
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.tab));}));
+$("encryptMessage").addEventListener("click",async()=>{const msg=$("plainMessage").value,pass=$("messagePassword").value;if(!msg.trim()){status("messageStatus","Masukkan pesan terlebih dahulu.",true);return;}if(pass.length<10){status("messageStatus","Gunakan password minimal 10 karakter.",true);return;}const btn=$("encryptMessage");btn.disabled=true;status("messageStatus","Mengenkripsi pesan…");try{const payload={text:msg,senderId:$("senderId").textContent,createdAt:new Date().toISOString()};const env=await encryptPayload(payload,pass,"message");$("cipherMessage").value=JSON.stringify(env);$("messageResult").classList.remove("hidden");status("messageStatus","Berhasil dienkripsi. Bagikan ciphertext dan sampaikan password secara terpisah.");}catch(e){status("messageStatus",e.message,true);}finally{btn.disabled=false;}});
+$("cipherMessage").addEventListener("focus",e=>e.target.select());
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(btn.dataset.copy).value);toast("Ciphertext disalin.");}catch{toast("Clipboard tidak tersedia. Salin teks secara manual.");}}));
+$("downloadMessage").addEventListener("click",()=>saveBlob(new Blob([$("cipherMessage").value],{type:"application/json"}),"cipher-message.cipher"));
+$("fileInput").addEventListener("change",()=>{const f=$("fileInput").files[0];$("fileInfo").textContent=f?f.name+" · "+(f.size/1024).toFixed(1)+" KB":"Belum ada file dipilih.";});
+$("encryptFile").addEventListener("click",async()=>{const file=$("fileInput").files[0],pass=$("filePassword").value;if(!file){status("fileStatus","Pilih file terlebih dahulu.",true);return;}if(file.size>20*1024*1024){status("fileStatus","File terlalu besar untuk demo browser ini. Gunakan file di bawah 20 MB.",true);return;}if(pass.length<10){status("fileStatus","Gunakan password minimal 10 karakter.",true);return;}const btn=$("encryptFile");btn.disabled=true;status("fileStatus","Membaca file dan menghitung SHA-256…");try{const raw=new Uint8Array(await file.arrayBuffer());const payload={fileName:file.name,mimeType:file.type||"application/octet-stream",size:file.size,sha256:await digest(raw),data:bytesToB64(raw),senderId:$("senderId").textContent};status("fileStatus","Mengenkripsi file…");const env=await encryptPayload(payload,pass,"file");saveBlob(new Blob([JSON.stringify(env)],{type:"application/json"}),file.name+".cipher");status("fileStatus","Berhasil! File terenkripsi diunduh sebagai "+file.name+".cipher");}catch(e){status("fileStatus",e.message,true);}finally{btn.disabled=false;}});
+async function runDecrypt(){const text=$("cipherInput").value.trim(),pass=$("decryptPassword").value;if(!text){status("decryptStatus","Tempel ciphertext atau pilih file .cipher.",true);return;}if(!pass){status("decryptStatus","Masukkan password.",true);return;}const btn=$("decryptText");btn.disabled=true;$("decryptedResult").classList.add("hidden");status("decryptStatus","Memverifikasi dan mendekripsi…");try{const env=parseEnvelope(text),payload=await decryptEnvelope(env,pass);if(env.kind==="message"){if(typeof payload.text!=="string")throw new Error("Isi pesan tidak valid.");$("decryptedText").value=payload.text;$("downloadDecrypted").classList.add("hidden");$("integrityDetail").textContent="Autentikasi AES-GCM berhasil. Pesan berhasil dipulihkan.";recoveredFile=null;}else{const raw=b64ToBytes(payload.data);const actual=await digest(raw);if(actual!==payload.sha256)throw new Error("Pemeriksaan SHA-256 gagal: isi file tidak cocok.");recoveredFile={blob:new Blob([raw],{type:payload.mimeType||"application/octet-stream"}),name:payload.fileName||"recovered-file"};$("decryptedText").value="File berhasil dipulihkan: "+recoveredFile.name+" ("+raw.length+" bytes).";$("downloadDecrypted").classList.remove("hidden");$("integrityDetail").textContent="SHA-256 cocok. Ukuran file: "+raw.length+" bytes. Autentikasi AES-GCM berhasil.";} $("decryptedResult").classList.remove("hidden");status("decryptStatus","Dekripsi berhasil.");}catch(e){status("decryptStatus",e.name==="OperationError"?"Gagal autentikasi. Password salah atau ciphertext telah diubah.":e.message,true);}finally{btn.disabled=false;}}
+$("decryptText").addEventListener("click",runDecrypt);
+$("cipherFileInput").addEventListener("change",async()=>{const f=$("cipherFileInput").files[0];if(!f)return;try{$("cipherInput").value=await f.text();status("decryptStatus","File .cipher dimuat. Masukkan password lalu tekan Decrypt Message.");}catch{status("decryptStatus","Tidak dapat membaca file.",true);}});
+$("downloadDecrypted").addEventListener("click",()=>{if(recoveredFile)saveBlob(recoveredFile.blob,recoveredFile.name);});
+if(!window.crypto?.subtle){document.querySelectorAll("button").forEach(b=>b.disabled=true);toast("Browser tidak mendukung Web Crypto. Gunakan HTTPS atau browser modern.");}
+</script>
+</body></html>
