@@ -1,56 +1,92 @@
-# PROJECT CIPHER — Mail of Mischief
+# PROJECT CIPHER — Secure Communication
 
-Project Cipher adalah website statis sederhana untuk menyiapkan email melalui Gmail. Antarmuka terinspirasi dari Cipher (Honkai: Star Rail).
+Project Cipher adalah prototipe web untuk mengenkripsi dan mendekripsi pesan serta file. Aplikasi dibuat dengan HTML, CSS, dan JavaScript, dengan tampilan bertema Cipher (Honkai: Star Rail).
 
-## Cara kerja
+## Fitur utama
 
-1. Pengguna mengisi alamat Gmail penerima, subjek, dan isi pesan di Project Cipher.
-2. Website membuka halaman Compose Gmail dengan data tersebut sudah terisi.
-3. Pengguna memeriksa isi email lalu menekan **Send** di Gmail.
+- **Encrypt Message:** mengenkripsi pesan teks menjadi ciphertext yang dapat dibagikan.
+- **Encrypt File:** mengenkripsi file dan mengunduhnya dengan ekstensi `.cipher`.
+- **Decrypt:** memulihkan pesan atau file menggunakan password yang benar.
+- **Integrity Verification:** AES-GCM mengautentikasi ciphertext; SHA-256 digunakan untuk memeriksa isi file setelah dekripsi.
+- **Anonymous Sender ID:** membuat ID acak untuk label pengirim di dalam aplikasi, tanpa meminta nama atau alamat email.
 
-**Penting:** Project Cipher tidak mengirim email secara otomatis. Pengiriman final dilakukan oleh pengguna di Gmail.
+## Metode kriptografi
 
-## Fitur
+| Kebutuhan | Metode | Keterangan |
+|---|---|---|
+| Enkripsi/dekripsi | AES-256-GCM | Enkripsi terautentikasi; perubahan ciphertext atau password yang salah menyebabkan proses dekripsi gagal. |
+| Derivasi kunci | PBKDF2-HMAC-SHA-256 | Mengubah password menjadi kunci AES dengan salt acak 16 byte dan 310.000 iterasi. |
+| Nonce/IV | 12 byte acak | Dibuat baru untuk setiap proses enkripsi. |
+| Pemeriksaan integritas file | SHA-256 | Hash file asli dibandingkan dengan hash file setelah dekripsi. |
 
-- Form sederhana untuk penerima, subjek, dan isi pesan.
-- Membuka Gmail Compose dengan isian otomatis.
-- Bisa digunakan dengan akun Gmail pengguna sendiri yang sudah login di browser.
-- Tidak memerlukan Google Cloud Console, OAuth Client ID, API key, database, atau backend.
-- Tidak meminta password maupun izin akses akun Google.
+Implementasi menggunakan **Web Crypto API** bawaan browser. Pesan/file diproses di browser dan tidak diunggah ke server oleh aplikasi ini. Format `.cipher` menyimpan metadata algoritma, salt, IV, dan ciphertext; data pesan/file berada di dalam ciphertext.
+
+## Cara menggunakan
+
+### Mengenkripsi pesan
+
+1. Buka tab **Encrypt Message**.
+2. Tulis pesan.
+3. Buat password minimal 10 karakter.
+4. Tekan **ENCRYPT MESSAGE**.
+5. Salin ciphertext atau unduh sebagai file `.cipher`.
+6. Bagikan ciphertext kepada penerima. Sampaikan password melalui jalur komunikasi yang berbeda.
+
+### Mengenkripsi file
+
+1. Buka tab **Encrypt File**.
+2. Pilih file (untuk demo, disarankan ukuran di bawah 20 MB).
+3. Masukkan password minimal 10 karakter.
+4. Tekan **ENCRYPT FILE**.
+5. File terenkripsi akan diunduh sebagai `nama-file.ext.cipher`.
+
+### Mendekripsi pesan atau file
+
+1. Buka tab **Decrypt**.
+2. Tempel ciphertext atau pilih file `.cipher`.
+3. Masukkan password yang sama.
+4. Tekan **DECRYPT MESSAGE**.
+5. Jika autentikasi berhasil, hasil pesan/file akan ditampilkan dan file dapat diunduh kembali.
+
+## Penjelasan persyaratan keamanan proyek
+
+1. **Enkripsi dan dekripsi:** AES-256-GCM mengenkripsi data dan memulihkannya dengan kunci yang diturunkan dari password.
+2. **Menjaga isi file:** autentikasi AES-GCM mendeteksi modifikasi ciphertext. Setelah file dipulihkan, SHA-256 dibandingkan dengan hash yang dibuat sebelum enkripsi.
+3. **Kerahasiaan pengirim:** aplikasi tidak meminta atau menampilkan nama/alamat email pengguna. Aplikasi membuat Anonymous Sender ID acak untuk demonstrasi.
+
+## Batasan dan catatan keamanan
+
+- Anonymous Sender ID hanya menyamarkan identitas di antarmuka aplikasi. Ini **bukan jaminan anonimitas jaringan**, bukan layanan pengiriman anonim, dan bukan bukti autentik bahwa pesan berasal dari orang tertentu. Browser, jaringan, atau media yang dipakai untuk berbagi masih dapat memiliki informasi teknis.
+- Aplikasi ini tidak memiliki inbox, server pengiriman, atau fitur pengiriman pesan otomatis. Ciphertext perlu dibagikan melalui media lain, misalnya email atau aplikasi chat.
+- Password tidak disimpan oleh aplikasi. Jika password hilang, data tidak dapat dipulihkan. Jangan mengirim password bersama ciphertext melalui saluran yang sama.
+- Gunakan password panjang dan unik. Contoh untuk presentasi sebaiknya bukan password akun pribadi.
+- Prototipe ini belum diaudit secara independen dan bukan pengganti perangkat lunak keamanan profesional.
+- Batas ukuran file demo adalah 20 MB agar penggunaan memori browser tetap terkendali.
+- Gunakan browser modern dan akses melalui HTTPS (GitHub Pages menyediakan HTTPS) agar Web Crypto API tersedia.
+- Hash SHA-256 di dalam paket terenkripsi membantu demonstrasi pemeriksaan isi file; autentikasi utama tetap dilakukan oleh AES-GCM.
 
 ## Teknologi
 
-- HTML, CSS, dan JavaScript.
-- Tailwind CSS melalui CDN.
-- Gmail Compose URL.
+- HTML5, CSS, JavaScript.
+- Tailwind CSS CDN untuk styling.
+- Web Crypto API: AES-GCM, PBKDF2, SHA-256.
+- GitHub Pages untuk hosting statis.
 
-## Menjalankan secara lokal
+## Menjalankan dan deploy
 
-1. Download atau clone repository ini.
-2. Buka folder proyek.
-3. Buka `index.html` di browser.
-4. Isi form lalu tekan **Open Gmail**.
-5. Jika diminta, login ke Gmail di browser. Periksa email yang sudah disiapkan, kemudian tekan **Send**.
+### Lokal
 
-Koneksi internet diperlukan untuk memuat Tailwind CSS, font, gambar eksternal yang digunakan, dan Gmail.
+1. Clone atau download repository.
+2. Jalankan melalui local development server (misalnya Live Server di VS Code) atau gunakan GitHub Pages.
+3. Pastikan browser mendukung Web Crypto API.
 
-## Deploy menggunakan GitHub Pages
+### GitHub Pages
 
 1. Buka repository **Settings → Pages**.
-2. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch `main` dan folder `/(root)`, lalu tekan **Save**.
-4. Tunggu proses deployment selesai.
-5. Website dapat diakses melalui:
-
-   `https://mateyou24.github.io/Project-Cipher/`
-
-## Batasan
-
-- Website hanya menyiapkan email dan membuka Gmail; pengguna tetap harus menekan tombol **Send** di Gmail.
-- Jika browser belum login ke Gmail, pengguna perlu login terlebih dahulu.
-- Gmail Compose URL merupakan mekanisme praktis berbasis URL, bukan Gmail API. Perilakunya dapat bergantung pada browser dan akun Google.
-- Website tidak menyimpan data form ke server. Data penerima, subjek, dan isi pesan diteruskan ke URL Gmail untuk mengisi draft.
-- Jika tab baru diblokir, izinkan popup untuk website ini atau buka Gmail secara manual.
+2. Pilih **Deploy from a branch**.
+3. Pilih branch `main` dan folder `/(root)`, lalu simpan.
+4. Tunggu deployment selesai.
+5. Website: https://mateyou24.github.io/Project-Cipher/
 
 ## Struktur proyek
 
@@ -58,13 +94,12 @@ Koneksi internet diperlukan untuk memuat Tailwind CSS, font, gambar eksternal ya
 Project-Cipher/
 ├── index.html
 ├── README.md
+├── vault.html
 └── assets/
     └── images/
         ├── cipher-art.png
         └── cipher-emot.png
 ```
-
-File `vault.html` lama masih tersimpan di repository sebagai arsip versi sebelumnya dan tidak digunakan oleh halaman utama.
 
 ## Credits
 
